@@ -1,0 +1,8 @@
+﻿{
+    "cellWidth":  6,
+    "src":  "src/assets/fonts/pixel_font.png",
+    "charset":  " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-:!./",
+    "glyphHeight":  7,
+    "cellHeight":  8,
+    "glyphWidth":  5
+}

@@ -1,0 +1,123 @@
+{
+  "tileLegend": {
+    "#": "WALL",
+    ".": "EMPTY",
+    "o": "COLLECTIBLE",
+    "*": "POWER_COLLECTIBLE",
+    "P": "PLAYER_SPAWN",
+    "E": "ENEMY_SPAWN"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "name": "SECTOR 01: CIRCUIT GATE",
+      "theme": {
+        "wallFill": "#142347",
+        "wallBorder": "#2F6BFF",
+        "wallHighlight": "#66A3FF",
+        "floorDot": "#111831",
+        "accent": "#2CE8F5"
+      },
+      "playerSpeedMultiplier": 1.0,
+      "enemySpeedMultiplier": 1.0,
+      "powerDurationMultiplier": 1.0,
+      "layout": [
+        "#########################",
+        "#*oooooooooo#oooooooooo*#",
+        "#o###o#####o#o#####o###o#",
+        "#o#ooooooooo#ooooooooo#o#",
+        "#o#o#o###o#####o###o#o#o#",
+        "#ooo#ooooo..#..ooooo#ooo#",
+        "###o###o#.#.#.#.#o###o###",
+        "#ooooooo#...o...#ooooooo#",
+        "#o#####o#.#####.#o#####o#",
+        "#oooooo...E...E...oooooo#",
+        "...###.###..#..###.###...",
+        "#oooooo...E...E...oooooo#",
+        "#o#####o#.#####.#o#####o#",
+        "#ooooooo#...o...#ooooooo#",
+        "###o###o#.#.#.#.#o###o###",
+        "#ooo#ooooo..P..ooooo#ooo#",
+        "#o#o#o###o#####o###o#o#o#",
+        "#o#ooooooooooooooooooo#o#",
+        "#o###o#####o#o#####o###o#",
+        "#*oooooooooo#oooooooooo*#",
+        "#########################"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "SECTOR 02: PULSE MATRIX",
+      "theme": {
+        "wallFill": "#23143F",
+        "wallBorder": "#9D4EDD",
+        "wallHighlight": "#D69EFF",
+        "floorDot": "#160F29",
+        "accent": "#FF5EDF"
+      },
+      "playerSpeedMultiplier": 1.05,
+      "enemySpeedMultiplier": 1.08,
+      "powerDurationMultiplier": 0.9,
+      "layout": [
+        "#########################",
+        "#*oooooooooo#oooooooooo*#",
+        "#o#o###o###o#o###o###o#o#",
+        "#o#ooooooooooooooooooo#o#",
+        "#o###o#o#########o#o###o#",
+        "#ooooo#ooooo#ooooo#ooooo#",
+        "###o#o#####o#o#####o#o###",
+        "#ooo#oooo...o...oooo#ooo#",
+        "#o#o###o#.#####.#o###o#o#",
+        "#o#ooooo..E...E..ooooo#o#",
+        "...####...#...#...####...",
+        "#o#ooooo..E...E..ooooo#o#",
+        "#o#o###o#.#####.#o###o#o#",
+        "#ooo#oooo...P...oooo#ooo#",
+        "###o#o#####o#o#####o#o###",
+        "#ooooo#ooooo#ooooo#ooooo#",
+        "#o###o#o#########o#o###o#",
+        "#o#ooooooooooooooooooo#o#",
+        "#o#o###o###o#o###o###o#o#",
+        "#*oooooooooo#oooooooooo*#",
+        "#########################"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "SECTOR 03: CORE OVERLOAD",
+      "theme": {
+        "wallFill": "#102D2A",
+        "wallBorder": "#00D084",
+        "wallHighlight": "#7BF5C4",
+        "floorDot": "#0B1E1C",
+        "accent": "#FFB800"
+      },
+      "playerSpeedMultiplier": 1.1,
+      "enemySpeedMultiplier": 1.15,
+      "powerDurationMultiplier": 0.8,
+      "layout": [
+        "#########################",
+        "#*oooooooooo#oooooooooo*#",
+        "#o###o#o###o#o###o#o###o#",
+        "#ooo#o#ooooooooooo#o#ooo#",
+        "###o#o###o#####o###o#o###",
+        "#oooooooooo.#.oooooooooo#",
+        "#o#o#####o#.#.#o#####o#o#",
+        "#o#ooooooo#...#ooooooo#o#",
+        "#o###o#o###.#.###o#o###o#",
+        "#ooooo#..E..o..E..#ooooo#",
+        "...##...###...###...##...",
+        "#ooooo#..E..o..E..#ooooo#",
+        "#o###o#o###.#.###o#o###o#",
+        "#o#ooooooo#...#ooooooo#o#",
+        "#o#o#####o#.P.#o#####o#o#",
+        "#oooooooooo...oooooooooo#",
+        "###o#o###o#####o###o#o###",
+        "#ooo#o#ooooooooooo#o#ooo#",
+        "#o###o#o###o#o###o#o###o#",
+        "#*oooooooooo#oooooooooo*#",
+        "#########################"
+      ]
+    }
+  ]
+}

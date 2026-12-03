@@ -1,0 +1,12 @@
+{
+  "masterVolume": 0.7,
+  "sounds": {
+    "collect":        { "src": "src/assets/audio/collect.wav",        "volume": 0.45 },
+    "power":          { "src": "src/assets/audio/power.wav",          "volume": 0.70 },
+    "enemy_hit":      { "src": "src/assets/audio/enemy_hit.wav",      "volume": 0.75 },
+    "death":          { "src": "src/assets/audio/death.wav",          "volume": 0.75 },
+    "level_complete": { "src": "src/assets/audio/level_complete.wav", "volume": 0.75 },
+    "menu_nav":       { "src": "src/assets/audio/menu_nav.wav",       "volume": 0.55 },
+    "pause":          { "src": "src/assets/audio/pause.wav",          "volume": 0.55 }
+  }
+}

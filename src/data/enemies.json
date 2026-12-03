@@ -1,0 +1,78 @@
+{
+  "global": {
+    "vulnerableSpeedMultiplier": 0.58,
+    "returningSpeedMultiplier": 1.65,
+    "respawnPauseSec": 1.0,
+    "vulnerableBlinkRateHz": 6
+  },
+  "enemies": [
+    {
+      "id": "tracker",
+      "name": "TRACKER",
+      "archetype": "pursuer",
+      "color": "#FF3B5C",
+      "accentColor": "#FF9EB0",
+      "speed": 84,
+      "spawnIndex": 0,
+      "releaseDelaySec": 0.0,
+      "spriteKey": "enemy_tracker",
+      "aiParams": {
+        "pathAlgorithm": "astar"
+      }
+    },
+    {
+      "id": "interceptor",
+      "name": "INTERCEPTOR",
+      "archetype": "ambusher",
+      "color": "#2CE8F5",
+      "accentColor": "#B8FAFF",
+      "speed": 82,
+      "spawnIndex": 1,
+      "releaseDelaySec": 2.0,
+      "spriteKey": "enemy_interceptor",
+      "aiParams": {
+        "lookaheadTiles": 4,
+        "directFallbackDistance": 2,
+        "pathAlgorithm": "bfs"
+      }
+    },
+    {
+      "id": "warden",
+      "name": "WARDEN",
+      "archetype": "patroller",
+      "color": "#FFB800",
+      "accentColor": "#FFE699",
+      "speed": 80,
+      "spawnIndex": 2,
+      "releaseDelaySec": 4.0,
+      "spriteKey": "enemy_warden",
+      "aiParams": {
+        "alertRadius": 7,
+        "disengageRadius": 10,
+        "patrolSectors": [
+          { "nx": 0.16, "ny": 0.16 },
+          { "nx": 0.84, "ny": 0.16 },
+          { "nx": 0.84, "ny": 0.84 },
+          { "nx": 0.16, "ny": 0.84 }
+        ],
+        "pathAlgorithm": "bfs"
+      }
+    },
+    {
+      "id": "glitch",
+      "name": "GLITCH",
+      "archetype": "wanderer",
+      "color": "#C74DFF",
+      "accentColor": "#EDB8FF",
+      "speed": 86,
+      "spawnIndex": 3,
+      "releaseDelaySec": 6.0,
+      "spriteKey": "enemy_glitch",
+      "aiParams": {
+        "retargetIntervalSec": 4.5,
+        "playerBiasChance": 0.25,
+        "pathAlgorithm": "bfs"
+      }
+    }
+  ]
+}

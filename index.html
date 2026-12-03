@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLT RUNNER — Retro Arcade Maze</title>
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body>
+  <div class="cabinet-shell">
+    <header id="hud-root" class="arcade-hud" aria-label="Game HUD"></header>
+
+    <main class="stage-frame">
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="400" height="336" aria-label="Volt Runner Game Canvas"></canvas>
+        <div class="crt-scanlines" aria-hidden="true"></div>
+        <div id="ui-overlay-root" class="ui-overlay-root"></div>
+      </div>
+    </main>
+
+    <footer class="cabinet-footer">
+      <span class="footer-hint">WASD / ARROWS: MOVE</span>
+      <span class="footer-sep">•</span>
+      <span class="footer-hint">ESC: PAUSE</span>
+      <span class="footer-sep">•</span>
+      <span class="footer-hint">M: AUDIO</span>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

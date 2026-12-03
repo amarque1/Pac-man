@@ -1,0 +1,47 @@
+{
+  "gameTitle": "VOLT RUNNER",
+  "subtitle": "NEON CIRCUIT VAULT",
+  "version": "1.0.0",
+  "display": {
+    "tileSize": 16,
+    "logicalWidth": 400,
+    "logicalHeight": 336,
+    "backgroundColor": "#070913",
+    "maxDeltaSeconds": 0.05
+  },
+  "player": {
+    "speed": 96,
+    "startingLives": 3,
+    "maxLives": 5,
+    "turnTolerancePx": 3,
+    "invulnerabilityAfterRespawnSec": 1.5,
+    "deathAnimationSec": 1.1
+  },
+  "gameplay": {
+    "powerModeDurationSec": 8.0,
+    "powerWarningThresholdSec": 2.5,
+    "readyDelaySec": 1.2,
+    "levelCompleteDelaySec": 0.6,
+    "enemyComboBasePoints": 200,
+    "enemyComboMultiplier": 2,
+    "extraLifeScore": 10000
+  },
+  "collectibles": {
+    "standard": {
+      "id": "data_bit",
+      "name": "Data Bit",
+      "points": 10,
+      "countsTowardCompletion": true
+    },
+    "power": {
+      "id": "overdrive_core",
+      "name": "Overdrive Core",
+      "points": 50,
+      "countsTowardCompletion": false,
+      "triggersPowerMode": true
+    }
+  },
+  "storage": {
+    "highScoreKey": "volt_runner_high_score"
+  }
+}
