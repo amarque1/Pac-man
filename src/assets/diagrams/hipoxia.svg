@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 84">
+  <rect width="140" height="84" rx="6" fill="#1b0c13"/>
+  <!-- Hypoxic pocket cloud -->
+  <ellipse cx="70" cy="42" rx="52" ry="26" fill="#581c87" opacity="0.55" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Low O2 bubbles -->
+  <text x="32" y="34" fill="#e9d5ff" font-family="monospace" font-size="10" font-weight="bold">O2↓</text>
+  <text x="98" y="34" fill="#e9d5ff" font-family="monospace" font-size="10" font-weight="bold">O2↓</text>
+  <!-- Weakened Macrophage inside -->
+  <circle cx="70" cy="44" r="14" fill="#60a5fa" opacity="0.85" stroke="#c084fc" stroke-width="2"/>
+  <circle cx="70" cy="44" r="5" fill="#1e3a8a"/>
+  <text x="70" y="77" text-anchor="middle" fill="#d8b4fe" font-family="monospace" font-size="8" font-weight="bold">FALTA D'OXIGEN</text>
+</svg>

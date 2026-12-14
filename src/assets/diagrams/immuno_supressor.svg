@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 84">
+  <rect width="140" height="84" rx="6" fill="#1b0c13"/>
+  <!-- Protumoral Suppressor -->
+  <circle cx="38" cy="42" r="16" fill="#e11d48" stroke="#fda4af" stroke-width="1.5"/>
+  <circle cx="38" cy="42" r="6" fill="#4c0519"/>
+  <!-- Block bar against T cell -->
+  <rect x="66" y="22" width="6" height="40" rx="2" fill="#fb7185"/>
+  <!-- Blocked T cell -->
+  <circle cx="102" cy="42" r="14" fill="#64748b" opacity="0.75"/>
+  <line x1="92" y1="32" x2="112" y2="52" stroke="#e11d48" stroke-width="3"/>
+  <text x="70" y="77" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="8" font-weight="bold">FRENA LES DEFENSES</text>
+</svg>

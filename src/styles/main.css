@@ -441,7 +441,14 @@ body {
 
 /* Informa't Screen */
 .info-screen {
-  width: min(96%, 660px);
+  width: min(98%, 760px);
+}
+
+.info-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 .info-sections {
@@ -450,6 +457,88 @@ body {
   flex-direction: column;
   gap: 8px;
   text-align: left;
+}
+
+.info-divider-title {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: #2f121e;
+  border-left: 4px solid var(--accent-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold);
+}
+
+.element-deep-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.element-deep-card {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  gap: 10px;
+  background: rgba(34, 13, 22, 0.94);
+  border: 1px solid #6b2940;
+  padding: 8px 10px;
+  align-items: center;
+}
+
+.element-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.element-sprite-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(20, 7, 13, 0.9);
+  border: 1px solid #592034;
+  padding: 3px 6px;
+}
+
+.element-badge-label {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.element-diagram {
+  width: 140px;
+  height: 84px;
+  display: block;
+  border: 1px solid #592034;
+  background: #1b0c13;
+}
+
+.element-body-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.element-body-col h4 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.element-body-col p {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.element-game-note {
+  color: var(--text-muted) !important;
 }
 
 .info-card {
@@ -530,6 +619,10 @@ body {
   }
 
   .field-guide {
+    grid-template-columns: 1fr;
+  }
+
+  .element-deep-card {
     grid-template-columns: 1fr;
   }
 

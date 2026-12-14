@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 84">
+  <rect width="140" height="84" rx="6" fill="#1b0c13"/>
+  <!-- Antitumoral Macrophage -->
+  <circle cx="40" cy="42" r="20" fill="#bae6fd" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="24" cy="26" r="7" fill="#bae6fd"/>
+  <circle cx="24" cy="58" r="7" fill="#bae6fd"/>
+  <circle cx="56" cy="27" r="6" fill="#bae6fd"/>
+  <circle cx="56" cy="57" r="6" fill="#bae6fd"/>
+  <circle cx="38" cy="42" r="9" fill="#1e40af"/>
+  <!-- Detection & Phagocytosis arrow -->
+  <line x1="65" y1="42" x2="90" y2="42" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="89,37 98,42 89,47" fill="#34d399"/>
+  <!-- Damaged / Tumor cell detected -->
+  <circle cx="114" cy="42" r="13" fill="#9f1239" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="114" cy="42" r="5" fill="#4c0519"/>
+  <text x="40" y="77" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="8" font-weight="bold">VIGILANT</text>
+  <text x="114" y="77" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="8" font-weight="bold">TUMOR</text>
+</svg>

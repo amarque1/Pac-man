@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 84">
+  <rect width="140" height="84" rx="6" fill="#1b0c13"/>
+  <!-- Tissue barrier breached -->
+  <rect x="14" y="14" width="38" height="24" rx="4" fill="#92400e" opacity="0.65"/>
+  <rect x="88" y="14" width="38" height="24" rx="4" fill="#92400e" opacity="0.65"/>
+  <rect x="14" y="46" width="38" height="24" rx="4" fill="#92400e" opacity="0.65"/>
+  <rect x="88" y="46" width="38" height="24" rx="4" fill="#92400e" opacity="0.65"/>
+  <!-- Invasive tumor cell migrating -->
+  <circle cx="70" cy="42" r="13" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+  <circle cx="70" cy="42" r="5" fill="#78350f"/>
+  <line x1="70" y1="26" x2="70" y2="14" stroke="#fde68a" stroke-width="2"/>
+  <polygon points="66,16 70,9 74,16" fill="#fde68a"/>
+  <line x1="84" y1="42" x2="100" y2="42" stroke="#fde68a" stroke-width="2"/>
+  <polygon points="98,38 105,42 98,46" fill="#fde68a"/>
+  <text x="70" y="79" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">INVASIÓ DEL TEIXIT</text>
+</svg>

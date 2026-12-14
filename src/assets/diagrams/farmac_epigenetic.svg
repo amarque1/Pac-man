@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 84">
+  <rect width="140" height="84" rx="6" fill="#1b0c13"/>
+  <!-- Protumoral cell (before) -->
+  <circle cx="28" cy="44" r="15" fill="#c2410c"/>
+  <circle cx="28" cy="44" r="6" fill="#f8fafc"/>
+  <!-- Epigenetic Drug Capsule -->
+  <g transform="translate(56,12)">
+    <rect x="0" y="0" width="28" height="12" rx="6" fill="#10b981" stroke="#ecfdf5" stroke-width="1.5"/>
+    <rect x="14" y="0" width="14" height="12" rx="6" fill="#fcd34d"/>
+  </g>
+  <line x1="47" y1="44" x2="88" y2="44" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="87,39 95,44 87,49" fill="#34d399"/>
+  <!-- Reprogrammed Antitumoral cell (after) -->
+  <circle cx="112" cy="44" r="16" fill="#38bdf8" stroke="#a7f3d0" stroke-width="2"/>
+  <circle cx="112" cy="44" r="6" fill="#eff6ff"/>
+  <text x="28" y="75" text-anchor="middle" fill="#fdba74" font-family="monospace" font-size="7.5" font-weight="bold">PROTUMORAL</text>
+  <text x="112" y="75" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="7.5" font-weight="bold">REVERTIT!</text>
+</svg>

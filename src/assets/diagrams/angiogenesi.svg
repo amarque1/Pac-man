@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 84">
+  <rect width="140" height="84" rx="6" fill="#1b0c13"/>
+  <!-- Main blood vessel branching to tumor -->
+  <path d="M 14 58 L 58 58 L 58 26 L 122 26" fill="none" stroke="#be123c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 58 44 L 108 56" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+  <!-- Oxygen/Nutrients flowing -->
+  <circle cx="34" cy="58" r="3" fill="#ffe4e6"/>
+  <circle cx="58" cy="42" r="3" fill="#ffe4e6"/>
+  <circle cx="88" cy="26" r="3" fill="#ffe4e6"/>
+  <!-- Tumor mass fed by vessels -->
+  <circle cx="118" cy="28" r="11" fill="#f43f5e" stroke="#ffe4e6" stroke-width="1.5"/>
+  <text x="70" y="77" text-anchor="middle" fill="#fecdd3" font-family="monospace" font-size="8" font-weight="bold">NOUS VASOS AL TUMOR</text>
+</svg>
