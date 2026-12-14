@@ -4,6 +4,8 @@ export class MazeGrid {
   constructor(levelData, tileLegend, tileSize) {
     this.id = levelData.id;
     this.name = levelData.name;
+    this.scienceTitle = levelData.scienceTitle || '';
+    this.scienceFact = levelData.scienceFact || '';
     this.theme = levelData.theme;
     this.playerSpeedMultiplier = levelData.playerSpeedMultiplier ?? 1;
     this.enemySpeedMultiplier = levelData.enemySpeedMultiplier ?? 1;
@@ -82,8 +84,17 @@ export class MazeGrid {
     return !this.isWall(col, row);
   }
 
+  isWalkableForPlayer(col, row) {
+    const t = this.getTile(col, row);
+    return t !== TILE_TYPE.WALL && t !== TILE_TYPE.ENEMY_GATE && t !== TILE_TYPE.ENEMY_SPAWN;
+  }
+
   isTunnelTile(col, row) {
     return this.tunnelRows.has(row) && (col <= 1 || col >= this.cols - 2);
+  }
+
+  isHypoxia(col, row) {
+    return this.getTile(col, row) === TILE_TYPE.HYPOXIA;
   }
 
   getTileCenter(col, row) {

@@ -21,6 +21,9 @@ export class Renderer {
       this.canvas.width = width;
       this.canvas.height = height;
     }
+    if (this.canvas.parentElement) {
+      this.canvas.parentElement.style.aspectRatio = `${width} / ${height}`;
+    }
     this.ctx.imageSmoothingEnabled = false;
   }
 
@@ -28,11 +31,11 @@ export class Renderer {
     const ctx = this.ctx;
     ctx.imageSmoothingEnabled = false;
 
-    ctx.fillStyle = this.config.display.backgroundColor || '#070913';
+    ctx.fillStyle = this.config.display.backgroundColor || '#180910';
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     if (world.state === GAME_STATE.INTRO) {
-      this._renderIntroShowcase(ctx, world.introTime || 0);
+      this._renderIntroBackdrop(ctx, world.introTime || 0);
       return;
     }
 
@@ -41,76 +44,92 @@ export class Renderer {
     this._renderMaze(ctx, world.maze, world.time || 0);
     this._renderCollectibles(ctx, world.maze, world.collectibles);
     this._renderEnemies(ctx, world.maze, world.enemies);
-    this._renderPlayer(ctx, world.maze, world.player);
+    this._renderPlayer(ctx, world.maze, world.player, world.time || 0);
     this._renderPopups(ctx, world.scoreSystem?.popups || []);
 
-    if (world.readyTimer > 0 && world.state === GAME_STATE.PLAYING) {
-      this._drawBanner(ctx, 'SECTOR READY!', '#FFB800');
+    if (world.state === GAME_STATE.PLAYING && world.player?.inHypoxia && world.powerTimer <= 0) {
+      const pulseAlpha = 0.16 + 0.1 * Math.sin((world.time || 0) * 6);
+      ctx.strokeStyle = `rgba(168, 85, 247, ${pulseAlpha.toFixed(2)})`;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, this.canvas.width - 6, this.canvas.height - 6);
+    }
+
+    if (world.waitingForMove && world.state === GAME_STATE.PLAYING) {
+      const label = world.respawnGraceTimer > 0 ? 'PAUSA DE SEGURETAT...' : 'MOURE PER COMENCAR!';
+      this._drawBanner(ctx, label, '#FCD34D');
     } else if (world.powerTimer > 0 && world.state === GAME_STATE.PLAYING) {
       const secs = Math.ceil(world.powerTimer);
       this.drawPixelText(
         ctx,
-        `OVERDRIVE ${secs}S`,
+        `REPROGRAMACIO ${secs}S`,
         Math.round(this.canvas.width / 2),
         8,
-        world.powerTimer <= 2.5 ? '#FF3B5C' : '#2CE8F5',
+        world.powerTimer <= 2.5 ? '#FB7185' : '#34D399',
+        1,
+        'center'
+      );
+    } else if (world.player?.inHypoxia && world.state === GAME_STATE.PLAYING) {
+      this.drawPixelText(
+        ctx,
+        'HIPOXIA! O2 BAIX',
+        Math.round(this.canvas.width / 2),
+        8,
+        '#D8B4FE',
         1,
         'center'
       );
     }
   }
 
-  _renderIntroShowcase(ctx, t) {
+  _renderIntroBackdrop(ctx, t) {
     const w = this.canvas.width;
     const h = this.canvas.height;
 
-    // Subtle pixel circuit background grid
-    ctx.fillStyle = '#0D1530';
-    for (let x = 8; x < w; x += 24) {
-      for (let y = 8; y < h; y += 24) {
-        ctx.fillRect(x, y, 2, 2);
+    ctx.fillStyle = '#2B101B';
+    for (let x = 12; x < w; x += 28) {
+      for (let y = 12; y < h; y += 28) {
+        const dy = Math.round(Math.sin(t * 1.5 + x * 0.04) * 1.5);
+        ctx.fillRect(x, y + dy, 2, 2);
       }
     }
 
-    // Animated neon track strip across top & bottom of backdrop
-    ctx.fillStyle = '#142347';
-    ctx.fillRect(0, 26, w, 2);
-    ctx.fillRect(0, h - 28, w, 2);
+    ctx.fillStyle = '#4A1828';
+    ctx.fillRect(0, 32, w, 2);
+    ctx.fillRect(0, h - 34, w, 2);
 
-    const tileImg = this.images.collectibles;
-    if (tileImg) {
+    const colImg = this.images.collectibles;
+    if (colImg) {
       const bitFrame = Math.floor(t * 4) % 2;
-      for (let x = 24; x < w - 16; x += 24) {
-        ctx.drawImage(tileImg, bitFrame * 16, 0, 16, 16, x, 10, 16, 16);
-        ctx.drawImage(tileImg, bitFrame * 16, 0, 16, 16, x, h - 26, 16, 16);
+      for (let x = 24; x < w - 20; x += 32) {
+        ctx.drawImage(colImg, bitFrame * 24, 0, 24, 24, x, 5, 24, 24);
+        ctx.drawImage(colImg, bitFrame * 24, 0, 24, 24, x, h - 29, 24, 24);
       }
     }
 
-    // Parade of Volt and the 4 Sentinel bots along the top & bottom tracks
-    const cycleW = w + 120;
-    const leadX = ((t * 72) % cycleW) - 40;
+    const cycleW = w + 180;
+    const leadX = ((t * 84) % cycleW) - 36;
     const playerImg = this.images.player;
     if (playerImg) {
-      const pf = Math.floor(t * 10) % 3;
-      ctx.drawImage(playerImg, pf * 16, 0, 16, 16, Math.round(leadX), 10, 16, 16);
+      const pf = Math.floor(t * 9) % 3;
+      ctx.drawImage(playerImg, pf * 24, 0, 24, 24, Math.round(leadX), 5, 24, 24);
     }
 
     const enemyKeys = ['enemy_tracker', 'enemy_interceptor', 'enemy_warden', 'enemy_glitch'];
     enemyKeys.forEach((key, idx) => {
       const img = this.images[key];
       if (!img) return;
-      const ef = Math.floor(t * 7 + idx) % 2;
-      const ex = Math.round(leadX - 28 - idx * 22);
-      ctx.drawImage(img, ef * 16, 0, 16, 16, ex, 10, 16, 16);
+      const ef = Math.floor(t * 6 + idx) % 2;
+      const ex = Math.round(leadX - 36 - idx * 30);
+      ctx.drawImage(img, ef * 24, 0, 24, 24, ex, 5, 24, 24);
     });
   }
 
   _renderMaze(ctx, maze, time) {
     const ts = maze.tileSize;
     const theme = maze.theme || {};
-    const wallFill = theme.wallFill || '#142347';
-    const wallBorder = theme.wallBorder || '#2F6BFF';
-    const wallHighlight = theme.wallHighlight || '#66A3FF';
+    const wallFill = theme.wallFill || '#4A1828';
+    const wallBorder = theme.wallBorder || '#B84A62';
+    const wallHighlight = theme.wallHighlight || '#F0A1B0';
     const tileSheet = this.images.tiles;
 
     for (let r = 0; r < maze.rows; r++) {
@@ -123,36 +142,36 @@ export class Renderer {
           ctx.fillStyle = wallFill;
           ctx.fillRect(x, y, ts, ts);
 
-          // Inner pixel circuit node on solid wall blocks
           ctx.fillStyle = wallBorder;
           if (!maze.isWall(c, r - 1)) ctx.fillRect(x, y, ts, 2);
           if (!maze.isWall(c, r + 1)) ctx.fillRect(x, y + ts - 2, ts, 2);
           if (!maze.isWall(c - 1, r)) ctx.fillRect(x, y, 2, ts);
           if (!maze.isWall(c + 1, r)) ctx.fillRect(x + ts - 2, y, 2, ts);
 
-          // Crisp corner highlight pixels
           ctx.fillStyle = wallHighlight;
-          if (!maze.isWall(c, r - 1) && !maze.isWall(c - 1, r)) {
-            ctx.fillRect(x, y, 2, 2);
-          }
-          if (!maze.isWall(c, r - 1) && !maze.isWall(c + 1, r)) {
-            ctx.fillRect(x + ts - 2, y, 2, 2);
-          }
-          if (!maze.isWall(c, r + 1) && !maze.isWall(c - 1, r)) {
-            ctx.fillRect(x, y + ts - 2, 2, 2);
-          }
-          if (!maze.isWall(c, r + 1) && !maze.isWall(c + 1, r)) {
-            ctx.fillRect(x + ts - 2, y + ts - 2, 2, 2);
-          }
+          if (!maze.isWall(c, r - 1) && !maze.isWall(c - 1, r)) ctx.fillRect(x, y, 2, 2);
+          if (!maze.isWall(c, r - 1) && !maze.isWall(c + 1, r)) ctx.fillRect(x + ts - 2, y, 2, 2);
+          if (!maze.isWall(c, r + 1) && !maze.isWall(c - 1, r)) ctx.fillRect(x, y + ts - 2, 2, 2);
+          if (!maze.isWall(c, r + 1) && !maze.isWall(c + 1, r)) ctx.fillRect(x + ts - 2, y + ts - 2, 2, 2);
         } else if (tileSheet) {
-          // Floor node
-          ctx.drawImage(tileSheet, 0, 0, 16, 16, x, y, ts, ts);
+          ctx.drawImage(tileSheet, 0, 0, 24, 24, x, y, ts, ts);
           if (tile === TILE_TYPE.PLAYER_SPAWN) {
-            ctx.drawImage(tileSheet, 16, 0, 16, 16, x, y, ts, ts);
+            ctx.drawImage(tileSheet, 24, 0, 24, 24, x, y, ts, ts);
           } else if (tile === TILE_TYPE.ENEMY_SPAWN) {
-            ctx.drawImage(tileSheet, 32, 0, 16, 16, x, y, ts, ts);
+            ctx.drawImage(tileSheet, 48, 0, 24, 24, x, y, ts, ts);
+          } else if (tile === TILE_TYPE.ENEMY_GATE) {
+            ctx.fillStyle = 'rgba(225, 29, 72, 0.25)';
+            ctx.fillRect(x, y + Math.floor(ts / 2) - 3, ts, 6);
+            ctx.fillStyle = '#FDA4AF';
+            ctx.fillRect(x, y + Math.floor(ts / 2) - 1, ts, 2);
+          } else if (tile === TILE_TYPE.HYPOXIA) {
+            ctx.fillStyle = Math.floor(time * 3 + c + r) % 2 === 0
+              ? 'rgba(107, 33, 168, 0.36)'
+              : 'rgba(147, 51, 234, 0.22)';
+            ctx.fillRect(x, y, ts, ts);
+            ctx.drawImage(tileSheet, 96, 0, 24, 24, x, y, ts, ts);
           } else if (maze.isTunnelTile(c, r) && Math.floor(time * 2) % 2 === 0) {
-            ctx.drawImage(tileSheet, 48, 0, 16, 16, x, y, ts, ts);
+            ctx.drawImage(tileSheet, 72, 0, 24, 24, x, y, ts, ts);
           }
         }
       }
@@ -188,7 +207,7 @@ export class Renderer {
     }
   }
 
-  _renderPlayer(ctx, maze, player) {
+  _renderPlayer(ctx, maze, player, time = 0) {
     if (!player) return;
     if (!player.dying && player.invulnerableTimer > 0) {
       if (Math.floor(player.invulnerableTimer * 12) % 2 === 1) return;
@@ -197,6 +216,17 @@ export class Renderer {
     const img = this.images.player;
     const ts = maze.tileSize;
     this._drawWithHorizontalWrap(ctx, maze, player.x, player.y, ts, (drawX, drawY) => {
+      if (!player.dying && player.inHypoxia && !player.powerActive) {
+        const ring = 13 + Math.round(Math.sin(time * 8) * 1.5);
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(Math.round(drawX - ring), Math.round(drawY - ring), ring * 2, ring * 2);
+      } else if (!player.dying && player.powerActive) {
+        const ring = 14 + Math.round(Math.sin(time * 10));
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.8)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(Math.round(drawX - ring), Math.round(drawY - ring), ring * 2, ring * 2);
+      }
       player.animator.draw(ctx, img, drawX, drawY, ts, ts);
     });
   }
@@ -222,7 +252,7 @@ export class Renderer {
     const cy = Math.round(this.canvas.height / 2);
     const padX = 12;
     const textW = text.length * 6;
-    ctx.fillStyle = 'rgba(6, 10, 24, 0.88)';
+    ctx.fillStyle = 'rgba(24, 9, 16, 0.9)';
     ctx.fillRect(cx - Math.round(textW / 2) - padX, cy - 10, textW + padX * 2, 20);
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;

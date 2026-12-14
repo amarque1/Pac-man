@@ -18,12 +18,19 @@ export class Player {
     this.dying = false;
     this.deathTimer = 0;
     this.invulnerableTimer = 0;
+    this.inHypoxia = false;
+    this.powerActive = false;
+    this.hypoxiaSpeedMultiplier = playerConfig.hypoxiaSpeedMultiplier ?? 0.76;
 
     this.animator = new SpriteAnimator(spriteDef, 'move_right');
   }
 
   getEffectiveSpeed() {
-    return this.baseSpeed * this.speedMultiplier;
+    let speed = this.baseSpeed * this.speedMultiplier;
+    if (this.inHypoxia && !this.powerActive) {
+      speed *= this.hypoxiaSpeedMultiplier;
+    }
+    return speed;
   }
 
   resetStats() {
@@ -43,6 +50,8 @@ export class Player {
     this.facing = DIRECTION.RIGHT;
     this.dying = false;
     this.deathTimer = 0;
+    this.inHypoxia = false;
+    this.powerActive = false;
     this.animator.play('move_right', true);
   }
 

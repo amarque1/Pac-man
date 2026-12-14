@@ -37,6 +37,8 @@ export class Enemy {
     this.warningThresholdSec = 2.5;
     this.releaseTimer = 0;
     this.respawnTimer = 0;
+    this.inHypoxia = false;
+    this.hypoxiaSpeedMultiplier = globalConfig.hypoxiaSpeedMultiplier ?? 1.14;
     this.aiMemory = {};
   }
 
@@ -55,6 +57,7 @@ export class Enemy {
     this.vulnerableTimer = 0;
     this.releaseTimer = this.releaseDelaySec;
     this.respawnTimer = 0;
+    this.inHypoxia = false;
     this.aiMemory = {
       patrolIndex: 0,
       alerted: false,
@@ -76,7 +79,7 @@ export class Enemy {
     if (this.state === ENEMY_STATE.RETURNING) {
       return base * (this.globalConfig.returningSpeedMultiplier ?? 1.65);
     }
-    return base;
+    return this.inHypoxia ? base * this.hypoxiaSpeedMultiplier : base;
   }
 
   canCollide() {

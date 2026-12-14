@@ -1,4 +1,4 @@
-import { DIRECTION, GAME_STATE } from './GameState.js';
+import { DIRECTION, DIR_VECTOR, GAME_STATE } from './GameState.js';
 import { GameLoop } from './GameLoop.js';
 import { InputManager } from './InputManager.js';
 import { Renderer } from './Renderer.js';
@@ -17,6 +17,7 @@ import { MainMenu } from '../ui/MainMenu.js';
 import { PauseMenu } from '../ui/PauseMenu.js';
 import { LevelCompleteScreen } from '../ui/LevelCompleteScreen.js';
 import { GameOverScreen } from '../ui/GameOverScreen.js';
+import { InfoScreen } from '../ui/InfoScreen.js';
 
 export class Game {
   constructor({ canvas, hudRoot, overlayRoot, assets }) {
@@ -31,6 +32,9 @@ export class Game {
     this.introTime = 0;
     this.readyTimer = 0;
     this.powerTimer = 0;
+    this.waitingForMove = false;
+    this.respawnGraceTimer = 0;
+    this.showingInfo = false;
     this.highScoreAtRunStart = 0;
 
     // Core systems
@@ -58,12 +62,17 @@ export class Game {
       title: this.config.gameTitle,
       subtitle: this.config.subtitle,
       enemies: this.enemiesConfig.enemies,
-      onStart: () => this.startNewGame()
+      onStart: () => this.startNewGame(),
+      onOpenInfo: () => this.openInfo()
     });
     this.pauseMenu = new PauseMenu(overlayRoot, {
       onResume: () => this.resumeGame(),
       onRestart: () => this.startNewGame(),
+      onOpenInfo: () => this.openInfo(),
       onMainMenu: () => this.returnToMainMenu()
+    });
+    this.infoScreen = new InfoScreen(overlayRoot, {
+      onClose: () => this.closeInfo()
     });
     this.levelCompleteScreen = new LevelCompleteScreen(overlayRoot, {
       onNextLevel: () => this.advanceToNextLevel()
@@ -96,12 +105,26 @@ export class Game {
     this.input.on('direction', (dir) => {
       this.audio.unlock();
       if (this.state === GAME_STATE.PLAYING) {
+        if (this.waitingForMove) {
+          if (this.respawnGraceTimer > 0 || !this.maze) return;
+          const pt = this.maze.worldToTile(this.player.x, this.player.y);
+          const vec = DIR_VECTOR[dir];
+          if (this.maze.isWalkableForPlayer(pt.col + vec.dx, pt.row + vec.dy)) {
+            this.waitingForMove = false;
+            this.player.requestDirection(dir);
+          }
+          return;
+        }
         this.player.requestDirection(dir);
       }
     });
 
     this.input.on('confirm', () => {
       this.audio.unlock();
+      if (this.showingInfo) {
+        this.closeInfo();
+        return;
+      }
       if (this.state === GAME_STATE.INTRO) {
         this.startNewGame();
       } else if (this.state === GAME_STATE.PAUSED) {
@@ -115,6 +138,10 @@ export class Game {
 
     this.input.on('pause', () => {
       this.audio.unlock();
+      if (this.showingInfo) {
+        this.closeInfo();
+        return;
+      }
       this.togglePause();
     });
 
@@ -155,7 +182,9 @@ export class Game {
     this.collectibles.populateFromMaze(this.maze);
     this._resetEntitiesToSpawns();
     this.powerTimer = 0;
-    this.readyTimer = this.config.gameplay.readyDelaySec ?? 1.2;
+    this.readyTimer = 0;
+    this.waitingForMove = true;
+    this.respawnGraceTimer = this.config.player.respawnGraceSec ?? 0.45;
     this.input.clearBuffer();
   }
 
@@ -186,8 +215,25 @@ export class Game {
     this._syncUI();
   }
 
+  openInfo() {
+    this.audio.play('menu_nav');
+    this.showingInfo = true;
+    this._syncUI();
+  }
+
+  closeInfo() {
+    this.audio.play('menu_nav');
+    this.showingInfo = false;
+    this._syncUI();
+  }
+
   returnToMainMenu() {
     this.audio.play('menu_nav');
+    this.showingInfo = false;
+    this.renderer.resizeLogical(
+      this.config.display.logicalWidth,
+      this.config.display.logicalHeight
+    );
     this.state = GAME_STATE.INTRO;
     this._syncUI();
   }
@@ -222,17 +268,19 @@ export class Game {
           return;
         }
         this._resetEntitiesToSpawns();
-        this.player.invulnerableTimer = this.config.player.invulnerabilityAfterRespawnSec ?? 1.5;
+        this.player.invulnerableTimer = this.config.player.invulnerabilityAfterRespawnSec ?? 2.0;
         this.powerTimer = 0;
-        this.readyTimer = this.config.gameplay.readyDelaySec ?? 1.2;
+        this.waitingForMove = true;
+        this.respawnGraceTimer = this.config.player.respawnGraceSec ?? 0.45;
+        this.input.clearBuffer();
         this._syncUI();
       }
       return;
     }
 
-    // Brief sector ready pause
-    if (this.readyTimer > 0) {
-      this.readyTimer = Math.max(0, this.readyTimer - dt);
+    // Wait for player movement after sector start or death respawn
+    if (this.waitingForMove) {
+      this.respawnGraceTimer = Math.max(0, this.respawnGraceTimer - dt);
       return;
     }
 
@@ -243,11 +291,16 @@ export class Game {
       }
     }
 
-    // 1. Move player with buffered directional input
+    const playerTile = this.maze.worldToTile(this.player.x, this.player.y);
+    this.player.inHypoxia = this.maze.isHypoxia(playerTile.col, playerTile.row);
+    this.player.powerActive = this.powerTimer > 0;
+
+    // 1. Move player with buffered directional input (blocked from enemy spawn bay)
     this.movementSystem.moveEntity(this.player, dt, this.maze, {
       allowReverse: true,
-      turnTolerancePx: this.config.player.turnTolerancePx ?? 3,
-      clearRequestedOnTurn: true
+      turnTolerancePx: this.config.player.turnTolerancePx ?? 5,
+      clearRequestedOnTurn: true,
+      isWalkable: (c, r) => this.maze.isWalkableForPlayer(c, r)
     });
     this.player.update(dt);
 
@@ -266,6 +319,8 @@ export class Game {
 
     // 3. Update and move enemies
     for (const enemy of this.enemies) {
+      const enemyTile = this.maze.worldToTile(enemy.x, enemy.y);
+      enemy.inHypoxia = this.maze.isHypoxia(enemyTile.col, enemyTile.row);
       enemy.update(dt);
       this.enemyAI.updateTimers(enemy, dt);
 
@@ -353,6 +408,8 @@ export class Game {
       time: this.time,
       introTime: this.introTime,
       readyTimer: this.readyTimer,
+      waitingForMove: this.waitingForMove,
+      respawnGraceTimer: this.respawnGraceTimer,
       powerTimer: this.powerTimer,
       maze: this.maze,
       player: this.player,
@@ -379,6 +436,12 @@ export class Game {
     this.pauseMenu.hide();
     this.levelCompleteScreen.hide();
     this.gameOverScreen.hide();
+    this.infoScreen.hide();
+
+    if (this.showingInfo) {
+      this.infoScreen.show();
+      return;
+    }
 
     if (this.state === GAME_STATE.INTRO) {
       this.mainMenu.show();
@@ -387,6 +450,8 @@ export class Game {
     } else if (this.state === GAME_STATE.LEVEL_COMPLETE) {
       this.levelCompleteScreen.show({
         levelName: this.maze?.name || `SECTOR ${this.levelNumber}`,
+        scienceTitle: this.maze?.scienceTitle || '',
+        scienceFact: this.maze?.scienceFact || '',
         score: this.scoreSystem.score,
         nextLevelNumber: this.levelNumber + 1
       });

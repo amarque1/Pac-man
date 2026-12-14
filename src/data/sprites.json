@@ -2,8 +2,8 @@
   "sprites": {
     "player": {
       "src": "src/assets/sprites/player.png",
-      "frameWidth": 16,
-      "frameHeight": 16,
+      "frameWidth": 24,
+      "frameHeight": 24,
       "animations": {
         "move_right": { "row": 0, "frames": 3, "fps": 10, "loop": true },
         "move_left":  { "row": 1, "frames": 3, "fps": 10, "loop": true },
@@ -14,40 +14,40 @@
     },
     "enemy_tracker": {
       "src": "src/assets/sprites/enemy_tracker.png",
-      "frameWidth": 16,
-      "frameHeight": 16,
+      "frameWidth": 24,
+      "frameHeight": 24,
       "animations": {
         "move": { "row": 0, "frames": 2, "fps": 7, "loop": true }
       }
     },
     "enemy_interceptor": {
       "src": "src/assets/sprites/enemy_interceptor.png",
-      "frameWidth": 16,
-      "frameHeight": 16,
+      "frameWidth": 24,
+      "frameHeight": 24,
       "animations": {
         "move": { "row": 0, "frames": 2, "fps": 7, "loop": true }
       }
     },
     "enemy_warden": {
       "src": "src/assets/sprites/enemy_warden.png",
-      "frameWidth": 16,
-      "frameHeight": 16,
+      "frameWidth": 24,
+      "frameHeight": 24,
       "animations": {
         "move": { "row": 0, "frames": 2, "fps": 7, "loop": true }
       }
     },
     "enemy_glitch": {
       "src": "src/assets/sprites/enemy_glitch.png",
-      "frameWidth": 16,
-      "frameHeight": 16,
+      "frameWidth": 24,
+      "frameHeight": 24,
       "animations": {
         "move": { "row": 0, "frames": 2, "fps": 8, "loop": true }
       }
     },
     "enemy_states": {
       "src": "src/assets/sprites/enemy_states.png",
-      "frameWidth": 16,
-      "frameHeight": 16,
+      "frameWidth": 24,
+      "frameHeight": 24,
       "animations": {
         "vulnerable":       { "row": 0, "frames": 2, "fps": 6, "loop": true },
         "vulnerable_flash": { "row": 1, "frames": 2, "fps": 10, "loop": true },
@@ -56,8 +56,8 @@
     },
     "collectibles": {
       "src": "src/assets/sprites/collectibles.png",
-      "frameWidth": 16,
-      "frameHeight": 16,
+      "frameWidth": 24,
+      "frameHeight": 24,
       "animations": {
         "standard": { "row": 0, "frames": 2, "fps": 4, "loop": true },
         "power":    { "row": 1, "frames": 4, "fps": 8, "loop": true }

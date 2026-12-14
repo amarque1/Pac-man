@@ -10,6 +10,7 @@ $mimeTypes = @{
   ".js"   = "application/javascript; charset=utf-8"
   ".json" = "application/json; charset=utf-8"
   ".png"  = "image/png"
+  ".webp" = "image/webp"
   ".wav"  = "audio/wav"
   ".svg"  = "image/svg+xml"
   ".ico"  = "image/x-icon"

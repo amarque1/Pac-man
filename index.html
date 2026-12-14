@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOLT RUNNER — Retro Arcade Maze</title>
+  <title>MACRO-GUARD — Ciència en 8 bits</title>
   <link rel="stylesheet" href="src/styles/main.css" />
 </head>
 <body>
@@ -12,19 +12,29 @@
 
     <main class="stage-frame">
       <div class="canvas-wrapper">
-        <canvas id="game-canvas" width="400" height="336" aria-label="Volt Runner Game Canvas"></canvas>
+        <canvas id="game-canvas" width="600" height="504" aria-label="Macro-Guard Game Canvas"></canvas>
         <div class="crt-scanlines" aria-hidden="true"></div>
         <div id="ui-overlay-root" class="ui-overlay-root"></div>
       </div>
     </main>
 
     <footer class="cabinet-footer">
-      <span class="footer-hint">WASD / ARROWS: MOVE</span>
+      <span class="footer-hint">WASD / FLETXES: MOURE</span>
       <span class="footer-sep">•</span>
-      <span class="footer-hint">ESC: PAUSE</span>
+      <span class="footer-hint">ESC: PAUSA</span>
       <span class="footer-sep">•</span>
-      <span class="footer-hint">M: AUDIO</span>
+      <span class="footer-hint">M: ÀUDIO</span>
     </footer>
+
+    <div class="partner-logos" aria-label="Entitats col·laboradores">
+      <a href="https://www.carrerasresearch.org" target="_blank" rel="noopener noreferrer" title="Institut de Recerca contra la Leucèmia Josep Carreras">
+        <img src="src/assets/logos/ijc_logo.webp" alt="Institut de Recerca contra la Leucèmia Josep Carreras" />
+      </a>
+      <span class="logo-divider" aria-hidden="true"></span>
+      <a href="https://www.cifog.cat" target="_blank" rel="noopener noreferrer" title="CIFOG — Cicles Formatius">
+        <img src="src/assets/logos/cifog_logo.png" alt="CIFOG Cicles Formatius" />
+      </a>
+    </div>
   </div>
 
   <script type="module" src="src/main.js"></script>

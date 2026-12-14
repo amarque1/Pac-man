@@ -10,7 +10,8 @@ export class MovementSystem {
       allowReverse = true,
       turnTolerancePx = 3,
       clearRequestedOnTurn = true,
-      onTileCenter = null
+      onTileCenter = null,
+      isWalkable = (c, r) => maze.isWalkable(c, r)
     } = options;
 
     const tileSize = maze.tileSize;
@@ -30,7 +31,7 @@ export class MovementSystem {
       const nearCenter =
         Math.abs(entity.x - (tile.col * tileSize + halfTile)) < halfTile &&
         Math.abs(entity.y - (tile.row * tileSize + halfTile)) < halfTile;
-      if (nearCenter || maze.isWalkable(tile.col + revVec.dx, tile.row + revVec.dy)) {
+      if (nearCenter || isWalkable(tile.col + revVec.dx, tile.row + revVec.dy)) {
         entity.dir = entity.requestedDir;
         if (clearRequestedOnTurn) {
           entity.requestedDir = DIRECTION.NONE;
@@ -42,7 +43,7 @@ export class MovementSystem {
     if (entity.dir === DIRECTION.NONE && entity.requestedDir !== DIRECTION.NONE) {
       const tile = maze.worldToTile(entity.x, entity.y);
       const reqVec = DIR_VECTOR[entity.requestedDir];
-      if (maze.isWalkable(tile.col + reqVec.dx, tile.row + reqVec.dy)) {
+      if (isWalkable(tile.col + reqVec.dx, tile.row + reqVec.dy)) {
         const center = maze.getTileCenter(tile.col, tile.row);
         entity.x = center.x;
         entity.y = center.y;
@@ -86,7 +87,7 @@ export class MovementSystem {
         Math.abs(pos - centerCoord) <= turnTolerancePx
       ) {
         const reqVec = DIR_VECTOR[entity.requestedDir];
-        if (maze.isWalkable(col + reqVec.dx, row + reqVec.dy)) {
+        if (isWalkable(col + reqVec.dx, row + reqVec.dy)) {
           entity.x = center.x;
           entity.y = center.y;
           entity.dir = entity.requestedDir;
@@ -108,7 +109,7 @@ export class MovementSystem {
         entity.x = center.x;
         entity.y = center.y;
         remaining -= distToCenter;
-        this._atTileCenter(entity, col, row, maze, clearRequestedOnTurn, onTileCenter);
+        this._atTileCenter(entity, col, row, isWalkable, clearRequestedOnTurn, onTileCenter);
         continue;
       }
 
@@ -116,14 +117,14 @@ export class MovementSystem {
         // Exactly at current tile center
         entity.x = center.x;
         entity.y = center.y;
-        this._atTileCenter(entity, col, row, maze, clearRequestedOnTurn, onTileCenter);
+        this._atTileCenter(entity, col, row, isWalkable, clearRequestedOnTurn, onTileCenter);
         if (entity.dir === DIRECTION.NONE) {
           remaining = 0;
           break;
         }
 
         const activeVec = DIR_VECTOR[entity.dir];
-        if (!maze.isWalkable(col + activeVec.dx, row + activeVec.dy)) {
+        if (!isWalkable(col + activeVec.dx, row + activeVec.dy)) {
           entity.dir = DIRECTION.NONE;
           remaining = 0;
           break;
@@ -140,7 +141,7 @@ export class MovementSystem {
       // Past current tile center: check next tile ahead
       const nextCol = col + vec.dx;
       const nextRow = row + vec.dy;
-      if (!maze.isWalkable(nextCol, nextRow)) {
+      if (!isWalkable(nextCol, nextRow)) {
         // Clamp back to current tile center so sprite never overlaps wall
         entity.x = center.x;
         entity.y = center.y;
@@ -161,14 +162,14 @@ export class MovementSystem {
     this._wrapHorizontal(entity, maze);
   }
 
-  _atTileCenter(entity, col, row, maze, clearRequestedOnTurn, onTileCenter) {
+  _atTileCenter(entity, col, row, isWalkable, clearRequestedOnTurn, onTileCenter) {
     if (onTileCenter) {
       onTileCenter(col, row);
     }
 
     if (entity.requestedDir !== DIRECTION.NONE) {
       const reqVec = DIR_VECTOR[entity.requestedDir];
-      if (maze.isWalkable(col + reqVec.dx, row + reqVec.dy)) {
+      if (isWalkable(col + reqVec.dx, row + reqVec.dy)) {
         entity.dir = entity.requestedDir;
         if (clearRequestedOnTurn) {
           entity.requestedDir = DIRECTION.NONE;
@@ -179,7 +180,7 @@ export class MovementSystem {
 
     if (entity.dir !== DIRECTION.NONE) {
       const curVec = DIR_VECTOR[entity.dir];
-      if (!maze.isWalkable(col + curVec.dx, row + curVec.dy)) {
+      if (!isWalkable(col + curVec.dx, row + curVec.dy)) {
         entity.dir = DIRECTION.NONE;
       }
     }

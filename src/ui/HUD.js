@@ -20,28 +20,28 @@ export class HUD {
   _renderSkeleton() {
     this.root.innerHTML = `
       <div class="hud-stat">
-        <span class="hud-label">SCORE</span>
+        <span class="hud-label">PUNTS</span>
         <span class="hud-value accent-gold" data-hud="score">00000</span>
       </div>
       <div class="hud-stat">
-        <span class="hud-label">HIGH</span>
+        <span class="hud-label">RÈCORD</span>
         <span class="hud-value" data-hud="high">00000</span>
       </div>
       <div class="hud-stat">
-        <span class="hud-label">SECTOR</span>
+        <span class="hud-label">TEIXIT</span>
         <span class="hud-value accent-cyan" data-hud="level">01</span>
       </div>
       <div class="hud-stat">
-        <span class="hud-label">BITS LEFT</span>
+        <span class="hud-label">SENYALS</span>
         <span class="hud-value" data-hud="bits">000</span>
       </div>
       <div class="hud-stat">
-        <span class="hud-label">UNITS</span>
-        <div class="hud-lives" data-hud="lives" aria-label="Remaining lives"></div>
+        <span class="hud-label">DEFENSES</span>
+        <div class="hud-lives" data-hud="lives" aria-label="Defenses restants"></div>
       </div>
       <div class="hud-controls">
-        <button type="button" class="pixel-btn" data-hud-btn="pause" title="Pause (ESC)">PAUSE</button>
-        <button type="button" class="pixel-btn" data-hud-btn="mute" title="Toggle Audio (M)">SFX ON</button>
+        <button type="button" class="pixel-btn" data-hud-btn="pause" title="Pausa (ESC)">PAUSA</button>
+        <button type="button" class="pixel-btn" data-hud-btn="mute" title="Àudio (M)">SO ON</button>
       </div>
     `;
   }
@@ -64,10 +64,10 @@ export class HUD {
 
     if (this.pauseBtn) {
       this.pauseBtn.disabled = !isPlaying && !isPaused;
-      this.pauseBtn.textContent = isPaused ? 'RESUME' : 'PAUSE';
+      this.pauseBtn.textContent = isPaused ? 'REPRENDRE' : 'PAUSA';
     }
     if (this.muteBtn) {
-      this.muteBtn.textContent = isMuted ? 'SFX OFF' : 'SFX ON';
+      this.muteBtn.textContent = isMuted ? 'SO OFF' : 'SO ON';
     }
   }
 }

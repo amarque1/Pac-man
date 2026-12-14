@@ -1,26 +1,28 @@
 {
-  "gameTitle": "VOLT RUNNER",
-  "subtitle": "NEON CIRCUIT VAULT",
-  "version": "1.0.0",
+  "gameTitle": "MACRO-GUARD",
+  "subtitle": "MISSIÓ MACRÒFAG · CIÈNCIA EN 8 BITS",
+  "version": "2.0.0",
   "display": {
-    "tileSize": 16,
-    "logicalWidth": 400,
-    "logicalHeight": 336,
-    "backgroundColor": "#070913",
+    "tileSize": 24,
+    "logicalWidth": 600,
+    "logicalHeight": 504,
+    "backgroundColor": "#180910",
     "maxDeltaSeconds": 0.05
   },
   "player": {
-    "speed": 96,
+    "speed": 124,
     "startingLives": 3,
     "maxLives": 5,
-    "turnTolerancePx": 3,
-    "invulnerabilityAfterRespawnSec": 1.5,
-    "deathAnimationSec": 1.1
+    "turnTolerancePx": 5,
+    "invulnerabilityAfterRespawnSec": 2.0,
+    "deathAnimationSec": 1.1,
+    "respawnGraceSec": 0.45,
+    "hypoxiaSpeedMultiplier": 0.72
   },
   "gameplay": {
     "powerModeDurationSec": 8.0,
     "powerWarningThresholdSec": 2.5,
-    "readyDelaySec": 1.2,
+    "readyDelaySec": 0.4,
     "levelCompleteDelaySec": 0.6,
     "enemyComboBasePoints": 200,
     "enemyComboMultiplier": 2,
@@ -28,20 +30,20 @@
   },
   "collectibles": {
     "standard": {
-      "id": "data_bit",
-      "name": "Data Bit",
+      "id": "immune_signal",
+      "name": "Senyal Immunitari",
       "points": 10,
       "countsTowardCompletion": true
     },
     "power": {
-      "id": "overdrive_core",
-      "name": "Overdrive Core",
+      "id": "epigenetic_drug",
+      "name": "Fàrmac Epigenètic",
       "points": 50,
       "countsTowardCompletion": false,
       "triggersPowerMode": true
     }
   },
   "storage": {
-    "highScoreKey": "volt_runner_high_score"
+    "highScoreKey": "macro_guard_high_score"
   }
 }
