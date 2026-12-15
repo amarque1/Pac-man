@@ -168,7 +168,7 @@ export class InfoScreen {
         <article class="info-card refs">
           <h3>4. REFERÈNCIES I PROJECTE</h3>
           <p>
-            • <strong>Projecte:</strong> <em>Ciència en 8 bits</em> (finançat per la <strong>FECYT</strong>, setembre 2026 – setembre 2027).<br />
+            • <strong>Projecte:</strong> <em>Ciència en 8 bits</em> (finançat per la <strong>FECYT</strong> — <em>Fundación Española para la Ciencia y la Tecnología</em>, setembre 2026 – setembre 2027).<br />
             • <strong>Recerca científica:</strong> <em>Institut de Recerca contra la Leucèmia Josep Carreras (IJC)</em> — centre Severo Ochoa i AECC (Badalona). Continguts basats en les ponències de <strong>Javier Rodríguez Ubreva</strong> i <strong>Claudia Fontanet Tomàs</strong> (ECH Lab).<br />
             • <strong>Desenvolupament:</strong> Conveni educatiu amb <strong>CIFOG</strong> (Cicles Formatius, Girona).
           </p>

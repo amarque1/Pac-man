@@ -22,6 +22,7 @@ export class Renderer {
       this.canvas.height = height;
     }
     if (this.canvas.parentElement) {
+      this.canvas.parentElement.style.setProperty('--stage-ratio', `${width / height}`);
       this.canvas.parentElement.style.aspectRatio = `${width} / ${height}`;
     }
     this.ctx.imageSmoothingEnabled = false;

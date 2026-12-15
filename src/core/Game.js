@@ -63,7 +63,8 @@ export class Game {
       subtitle: this.config.subtitle,
       enemies: this.enemiesConfig.enemies,
       onStart: () => this.startNewGame(),
-      onOpenInfo: () => this.openInfo()
+      onOpenInfo: () => this.openInfo(),
+      onStepChange: () => this.audio.play('menu_nav')
     });
     this.pauseMenu = new PauseMenu(overlayRoot, {
       onResume: () => this.resumeGame(),
@@ -126,7 +127,7 @@ export class Game {
         return;
       }
       if (this.state === GAME_STATE.INTRO) {
-        this.startNewGame();
+        this.mainMenu.advanceOrStart();
       } else if (this.state === GAME_STATE.PAUSED) {
         this.resumeGame();
       } else if (this.state === GAME_STATE.LEVEL_COMPLETE) {
@@ -230,6 +231,7 @@ export class Game {
   returnToMainMenu() {
     this.audio.play('menu_nav');
     this.showingInfo = false;
+    this.mainMenu.resetStep();
     this.renderer.resizeLogical(
       this.config.display.logicalWidth,
       this.config.display.logicalHeight

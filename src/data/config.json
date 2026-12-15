@@ -4,8 +4,8 @@
   "version": "2.0.0",
   "display": {
     "tileSize": 24,
-    "logicalWidth": 600,
-    "logicalHeight": 504,
+    "logicalWidth": 408,
+    "logicalHeight": 360,
     "backgroundColor": "#180910",
     "maxDeltaSeconds": 0.05
   },

@@ -16,7 +16,7 @@
       "accentColor": "#FDA4AF",
       "speed": 106,
       "spawnIndex": 0,
-      "releaseDelaySec": 0.0,
+      "releaseDelaySec": 0.5,
       "spriteKey": "enemy_tracker",
       "aiParams": {
         "pathAlgorithm": "astar"
@@ -31,7 +31,7 @@
       "accentColor": "#FFE4E6",
       "speed": 104,
       "spawnIndex": 1,
-      "releaseDelaySec": 2.0,
+      "releaseDelaySec": 3.0,
       "spriteKey": "enemy_interceptor",
       "aiParams": {
         "lookaheadTiles": 4,
@@ -48,7 +48,7 @@
       "accentColor": "#FDE68A",
       "speed": 100,
       "spawnIndex": 2,
-      "releaseDelaySec": 4.0,
+      "releaseDelaySec": 5.5,
       "spriteKey": "enemy_warden",
       "aiParams": {
         "alertRadius": 7,
@@ -71,7 +71,7 @@
       "accentColor": "#E9D5FF",
       "speed": 108,
       "spawnIndex": 3,
-      "releaseDelaySec": 6.0,
+      "releaseDelaySec": 8.0,
       "spriteKey": "enemy_glitch",
       "aiParams": {
         "retargetIntervalSec": 4.5,
