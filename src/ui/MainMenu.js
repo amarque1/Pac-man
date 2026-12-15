@@ -36,7 +36,7 @@ export class MainMenu {
       .join('');
 
     this.el.innerHTML = `
-      <div class="screen-kicker">IJC · CIFOG · FECYT</div>
+      <div class="screen-kicker">IJC · CIFOG</div>
       <h1 class="screen-title">${title || 'MACRO-GUARD'}</h1>
       <p class="screen-subtitle">${subtitle || 'MISSIÓ DEL MACRÒFAG · CIÈNCIA EN 8 BITS'}</p>
 

@@ -1,6 +1,6 @@
 # MACRO-GUARD — Missió Macròfag (Ciència en 8 bits)
 
-Videojoc arcade retro en HTML5 Canvas 2D creat per al projecte **Ciència en 8 bits** (Institut de Recerca contra la Leucèmia Josep Carreras, CIFOG i FECYT), integrant la immunologia tumoral i la reprogramació epigenètica dels macròfags dins la jugabilitat.
+Videojoc arcade retro en HTML5 Canvas 2D creat per al projecte **Ciència en 8 bits** (Institut de Recerca contra la Leucèmia Josep Carreras i CIFOG), integrant la immunologia tumoral i la reprogramació epigenètica dels macròfags dins la jugabilitat.
 
 ## Jugar en línia (GitHub Pages)
 
