@@ -297,6 +297,189 @@ body {
   50%, 100% { opacity: 0.35; }
 }
 
+/* Cover (Portada) & Guided Tutorial Views */
+.cover-view,
+.tutorial-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cover-diorama {
+  position: relative;
+  width: 100%;
+  background: #14060c;
+  border: 2px solid #8c2d48;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-wall {
+  height: 12px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #4a1828 0px,
+    #4a1828 24px,
+    #3e1321 24px,
+    #3e1321 48px
+  );
+}
+
+.cover-wall-top {
+  border-bottom: 2px solid #b84a62;
+}
+
+.cover-wall-bottom {
+  border-top: 2px solid #b84a62;
+}
+
+.cover-hypoxia-patch {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  right: 36%;
+  width: 72px;
+  background: rgba(107, 33, 168, 0.24);
+  border-left: 1px dashed rgba(168, 85, 247, 0.55);
+  border-right: 1px dashed rgba(168, 85, 247, 0.55);
+  pointer-events: none;
+}
+
+.cover-stage-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 14px 12px;
+}
+
+.cover-hero-cluster,
+.cover-enemies-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cover-items-cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cover-enemies-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cover-sprite {
+  display: inline-block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background-repeat: no-repeat;
+}
+
+.cover-player {
+  width: 72px;
+  height: 72px;
+  background-image: url('../assets/sprites/player.png');
+  background-size: 288px 360px;
+  background-position: 0 0;
+}
+
+.cover-bit {
+  width: 40px;
+  height: 40px;
+  background-image: url('../assets/sprites/collectibles.png');
+  background-size: 160px 80px;
+  background-position: 0 0;
+}
+
+.cover-drug {
+  width: 48px;
+  height: 48px;
+  background-image: url('../assets/sprites/collectibles.png');
+  background-size: 192px 96px;
+  background-position: 0 -48px;
+}
+
+.cover-enemy {
+  width: 48px;
+  height: 48px;
+  background-size: 96px 48px;
+  background-position: 0 0;
+}
+
+.anim-player {
+  animation: sprite-play-3 0.36s steps(3) infinite;
+}
+
+.anim-enemy {
+  animation: sprite-play-2 0.36s steps(2) infinite;
+}
+
+.anim-bit {
+  animation: sprite-play-bit 0.55s steps(2) infinite;
+}
+
+.anim-drug {
+  animation: sprite-play-drug 0.52s steps(4) infinite;
+}
+
+@keyframes sprite-play-3 {
+  from { background-position-x: 0; }
+  to   { background-position-x: -216px; }
+}
+
+@keyframes sprite-play-2 {
+  from { background-position-x: 0; }
+  to   { background-position-x: -96px; }
+}
+
+@keyframes sprite-play-bit {
+  from { background-position-x: 0; }
+  to   { background-position-x: -80px; }
+}
+
+@keyframes sprite-play-drug {
+  from { background-position-x: 0; }
+  to   { background-position-x: -192px; }
+}
+
+.cover-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border: 1px solid;
+}
+
+.tag-hero {
+  color: var(--accent-sky);
+  border-color: #2563eb;
+  background: rgba(15, 36, 72, 0.7);
+}
+
+.tag-tumor {
+  color: #fda4af;
+  border-color: #9f1239;
+  background: rgba(66, 12, 29, 0.7);
+}
+
+.cover-tagline {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-main);
+  max-width: 520px;
+}
+
 /* Step-by-Step Guided Intro */
 .step-indicator {
   display: flex;
@@ -786,6 +969,15 @@ body {
   .intro-duo-grid,
   .intro-enemies-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cover-stage-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cover-hypoxia-patch {
+    display: none;
   }
 
   .element-deep-card {

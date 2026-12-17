@@ -143,6 +143,10 @@ export class Game {
         this.closeInfo();
         return;
       }
+      if (this.state === GAME_STATE.INTRO && this.mainMenu.view === 'tutorial') {
+        this.mainMenu.showCover(true);
+        return;
+      }
       this.togglePause();
     });
 
