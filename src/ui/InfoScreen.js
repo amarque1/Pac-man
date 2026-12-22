@@ -86,7 +86,7 @@ const ELEMENT_GUIDES = [
   },
   {
     short: 'Cèl. Metastàtica',
-    name: 'CÈL·LULA METASTÀTICA (PATRULLER)',
+    name: 'CÈL·LULA METASTÀTICA (DISSEMINADORA)',
     color: '#fde68a',
     spriteSrc: 'src/assets/sprites/enemy_warden.png',
     spriteSize: '144px 72px',
@@ -94,23 +94,23 @@ const ELEMENT_GUIDES = [
     diagramSrc: 'src/assets/diagrams/metastasi.svg',
     diagramAlt: 'Esquema de cèl·lules metastàtiques envaint el teixit circumdant',
     bodyRole:
-      'Són cèl·lules tumorals invasives que, amb l’ajuda dels macròfags protumorals que remodelen la matriu del teixit, travessen les barreres sanes i entren als vasos sanguinis o limfàtics per colonitzar altres òrgans (metàstasi).',
+      'Són cèl·lules tumorals invasives que travessen les barreres sanes i viatgen ràpidament pels vasos sanguinis o limfàtics per colonitzar altres punts del cos (metàstasi).',
     gameEffect:
-      'Patrulla sectors del teixit i entra en persecució activa tan bon punt t’hi acostes.'
+      'És l’agent més ràpid del mapa: es mou d’una punta a l’altra entre cruïlles de forma impredictible.'
   },
   {
-    short: 'Factor',
-    name: 'FACTOR TUMORAL (IMPREVISIBLE)',
+    short: 'M. Protumoral',
+    name: 'MACRÒFAG PROTUMORAL (PATRULLER)',
     color: '#e9d5ff',
     spriteSrc: 'src/assets/sprites/enemy_glitch.png',
     spriteSize: '144px 72px',
     spritePos: '0 0',
-    diagramSrc: 'src/assets/diagrams/factor_tumoral.svg',
-    diagramAlt: 'Esquema del microambient tumoral alliberant factors de creixement',
+    diagramSrc: 'src/assets/diagrams/macrofag_protumoral.svg',
+    diagramAlt: 'Esquema d’un macròfag reprogramat pel tumor cap al bàndol protumoral',
     bodyRole:
-      'El microambient tumoral allibera factors de creixement i senyals químics caòtics que alteren l’epigenètica de les cèl·lules veïnes i confonen la resposta defensiva.',
+      'És el protagonista de la recerca: una defensa nostra que el tumor ha reprogramat epigenèticament perquè patrulli el teixit a favor seu. Amb el Fàrmac Epigenètic es pot revertir!',
     gameEffect:
-      'Canvia d’objectiu entre cruïlles de manera impredictible.'
+      'Patrulla pels quatre sectors del teixit i passa a atacar-te activament quan entres al seu radi.'
   }
 ];
 

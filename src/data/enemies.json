@@ -42,14 +42,31 @@
     {
       "id": "metastasi",
       "name": "CÈL·LULA METASTÀTICA",
-      "roleLabel": "PATRULLER",
-      "archetype": "patroller",
+      "roleLabel": "DISSEMINADORA",
+      "archetype": "wanderer",
       "color": "#F59E0B",
       "accentColor": "#FDE68A",
-      "speed": 100,
+      "speed": 110,
       "spawnIndex": 2,
       "releaseDelaySec": 5.5,
       "spriteKey": "enemy_warden",
+      "aiParams": {
+        "retargetIntervalSec": 4.0,
+        "playerBiasChance": 0.25,
+        "pathAlgorithm": "bfs"
+      }
+    },
+    {
+      "id": "protumoral",
+      "name": "MACRÒFAG PROTUMORAL",
+      "roleLabel": "PATRULLER",
+      "archetype": "patroller",
+      "color": "#A855F7",
+      "accentColor": "#E9D5FF",
+      "speed": 100,
+      "spawnIndex": 3,
+      "releaseDelaySec": 8.0,
+      "spriteKey": "enemy_glitch",
       "aiParams": {
         "alertRadius": 7,
         "disengageRadius": 10,
@@ -59,23 +76,6 @@
           { "nx": 0.84, "ny": 0.84 },
           { "nx": 0.16, "ny": 0.84 }
         ],
-        "pathAlgorithm": "bfs"
-      }
-    },
-    {
-      "id": "hipoxia_agent",
-      "name": "FACTOR TUMORAL",
-      "roleLabel": "IMPREVISIBLE",
-      "archetype": "wanderer",
-      "color": "#A855F7",
-      "accentColor": "#E9D5FF",
-      "speed": 108,
-      "spawnIndex": 3,
-      "releaseDelaySec": 8.0,
-      "spriteKey": "enemy_glitch",
-      "aiParams": {
-        "retargetIntervalSec": 4.5,
-        "playerBiasChance": 0.25,
         "pathAlgorithm": "bfs"
       }
     }
