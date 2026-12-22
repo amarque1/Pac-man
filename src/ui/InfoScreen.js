@@ -85,16 +85,16 @@ const ELEMENT_GUIDES = [
       'S’avança a la teva direcció per tallar-te el pas com una xarxa de nous vasos.'
   },
   {
-    short: 'Metàstasi',
-    name: 'METÀSTASI (PATRULLER)',
+    short: 'Cèl. Metastàtica',
+    name: 'CÈL·LULA METASTÀTICA (PATRULLER)',
     color: '#fde68a',
     spriteSrc: 'src/assets/sprites/enemy_warden.png',
     spriteSize: '144px 72px',
     spritePos: '0 0',
     diagramSrc: 'src/assets/diagrams/metastasi.svg',
-    diagramAlt: 'Esquema de cèl·lules tumorals envaint el teixit circumdant',
+    diagramAlt: 'Esquema de cèl·lules metastàtiques envaint el teixit circumdant',
     bodyRole:
-      'Els macròfags protumorals remodelen el teixit del voltant i faciliten que les cèl·lules tumorals envaeixin els vasos sanguinis o limfàtics i viatgin a altres òrgans (metàstasi).',
+      'Són cèl·lules tumorals invasives que, amb l’ajuda dels macròfags protumorals que remodelen la matriu del teixit, travessen les barreres sanes i entren als vasos sanguinis o limfàtics per colonitzar altres òrgans (metàstasi).',
     gameEffect:
       'Patrulla sectors del teixit i entra en persecució activa tan bon punt t’hi acostes.'
   },

@@ -12,5 +12,5 @@
   <polygon points="66,16 70,9 74,16" fill="#fde68a"/>
   <line x1="84" y1="42" x2="100" y2="42" stroke="#fde68a" stroke-width="2"/>
   <polygon points="98,38 105,42 98,46" fill="#fde68a"/>
-  <text x="70" y="79" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">INVASIÓ DEL TEIXIT</text>
+  <text x="70" y="79" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="7.5" font-weight="bold">CÈL·LULES METASTÀTIQUES</text>
 </svg>
