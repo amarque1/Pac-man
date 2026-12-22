@@ -46,10 +46,10 @@ export class HUD {
     `;
   }
 
-  update({ score, highScore, levelNumber, remainingCollectibles, lives, maxLives, isPaused, isPlaying, isMuted }) {
+  update({ score, highScore, levelNumber, isTutorial, remainingCollectibles, lives, maxLives, isPaused, isPlaying, isMuted }) {
     if (this.scoreEl) this.scoreEl.textContent = String(score).padStart(5, '0');
     if (this.highEl) this.highEl.textContent = String(highScore).padStart(5, '0');
-    if (this.levelEl) this.levelEl.textContent = String(levelNumber).padStart(2, '0');
+    if (this.levelEl) this.levelEl.textContent = isTutorial ? 'TUT' : String(levelNumber).padStart(2, '0');
     if (this.bitsEl) this.bitsEl.textContent = String(remainingCollectibles).padStart(3, '0');
 
     if (this.livesEl) {

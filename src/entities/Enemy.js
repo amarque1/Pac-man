@@ -38,6 +38,8 @@ export class Enemy {
     this.releaseTimer = 0;
     this.respawnTimer = 0;
     this.inHypoxia = false;
+    this.activeInLevel = true;
+    this.tutorialLocked = false;
     this.hypoxiaSpeedMultiplier = globalConfig.hypoxiaSpeedMultiplier ?? 1.14;
     this.aiMemory = {};
   }
@@ -58,6 +60,8 @@ export class Enemy {
     this.releaseTimer = this.releaseDelaySec;
     this.respawnTimer = 0;
     this.inHypoxia = false;
+    this.activeInLevel = true;
+    this.tutorialLocked = false;
     this.aiMemory = {
       patrolIndex: 0,
       alerted: false,
@@ -69,7 +73,7 @@ export class Enemy {
   }
 
   getEffectiveSpeed() {
-    if (this.releaseTimer > 0 || this.state === ENEMY_STATE.RESPAWNING) {
+    if (!this.activeInLevel || this.tutorialLocked || this.releaseTimer > 0 || this.state === ENEMY_STATE.RESPAWNING) {
       return 0;
     }
     const base = this.baseSpeed * this.speedMultiplier;
@@ -83,7 +87,7 @@ export class Enemy {
   }
 
   canCollide() {
-    return this.state === ENEMY_STATE.NORMAL || this.state === ENEMY_STATE.VULNERABLE;
+    return this.activeInLevel && (this.state === ENEMY_STATE.NORMAL || this.state === ENEMY_STATE.VULNERABLE);
   }
 
   enterVulnerable(durationSec, warningThresholdSec) {

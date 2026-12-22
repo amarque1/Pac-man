@@ -31,6 +31,7 @@ export class AssetLoader {
       imageEntries.push([key, def.src]);
     }
     imageEntries.push(['tiles', 'src/assets/tiles/circuit_tiles.png']);
+    imageEntries.push(['tissue', 'src/assets/tiles/tissue_textures.png']);
     imageEntries.push(['pixel_font', fontMetrics.src]);
 
     const loadedImages = {};

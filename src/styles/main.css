@@ -12,6 +12,7 @@
   --text-main: #faf5f6;
   --text-muted: #cfaeb7;
   --pixel-font: "Courier New", "Lucida Console", monospace;
+  --read-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * {
@@ -786,140 +787,274 @@ body {
   color: #6b2940;
 }
 
-/* Informa't Screen */
-.info-screen {
-  width: min(98%, 760px);
+/* Tutorial 3-line Narrative Popup */
+.tutorial-popup {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(94%, 520px);
+  background: rgba(34, 12, 21, 0.96);
+  border: 3px solid var(--accent-gold);
+  box-shadow: 0 0 0 3px #0c0408, 0 10px 28px rgba(0, 0, 0, 0.75);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 15;
 }
 
-.info-jump-bar {
+.tutorial-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tutorial-popup-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+}
+
+.tutorial-popup-text {
+  font-family: var(--read-font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.tutorial-popup-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Level Select Screen */
+.level-select-screen {
+  width: min(98%, 740px);
+}
+
+.screen-subtitle-lg {
+  font-family: var(--read-font);
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.level-cards-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.level-card {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(38, 14, 24, 0.94);
+  border: 2px solid var(--lvl-border, #8c2d48);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.level-card:hover,
+.level-card:focus-visible {
+  background: rgba(58, 22, 37, 0.98);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.level-card-swatch {
+  width: 28px;
+  flex: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--lvl-border, #e06b84);
+}
+
+.swatch-wall {
+  flex: 1;
+  background: var(--lvl-wall, #76243d);
+}
+
+.swatch-floor {
+  flex: 1;
+  background: var(--lvl-floor, #341420);
+}
+
+.level-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.level-card-kicker {
+  font-family: var(--pixel-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold);
+}
+
+.level-card-title {
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.level-card-desc {
+  font-family: var(--read-font);
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--text-muted);
+}
+
+/* Informa't Screen — Larger readable typography + tabs */
+.info-screen {
+  width: min(98%, 780px);
+}
+
+.info-tabs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
 }
 
-.info-sections {
+.info-tab-panel {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   text-align: left;
 }
 
-.info-divider-title {
-  margin-top: 6px;
-  padding: 6px 8px;
-  background: #2f121e;
-  border-left: 4px solid var(--accent-gold);
-  font-size: 11px;
+.info-card-lg {
+  background: rgba(38, 14, 24, 0.94);
+  border: 1px solid #752a44;
+  padding: 12px 14px;
+}
+
+.info-card-lg.accent-green-card {
+  border-color: var(--accent-green);
+  background: rgba(18, 44, 36, 0.92);
+}
+
+.info-card-lg h3 {
+  font-family: var(--pixel-font);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--accent-gold);
+  margin-bottom: 6px;
 }
 
-.element-deep-list {
+.info-card-lg.accent-green-card h3 {
+  color: var(--accent-green);
+}
+
+.info-card-lg p {
+  font-family: var(--read-font);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.info-card-lg code {
+  font-family: var(--pixel-font);
+  color: var(--accent-sky);
+  font-weight: 700;
+}
+
+.element-pills-row {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
 }
 
-.element-deep-card {
+.pixel-btn.mini-pill {
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.element-showcase-card {
   display: grid;
-  grid-template-columns: 146px 1fr;
-  gap: 10px;
-  background: rgba(34, 13, 22, 0.94);
-  border: 1px solid #6b2940;
-  padding: 8px 10px;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
   align-items: center;
+  background: rgba(38, 14, 24, 0.96);
+  border: 2px solid #752a44;
+  padding: 14px;
 }
 
-.element-visual-col {
+.showcase-visuals {
   display: flex;
   flex-direction: column;
-  gap: 5px;
   align-items: center;
+  gap: 10px;
 }
 
-.element-sprite-row {
+.showcase-sprite-box {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   background: rgba(20, 7, 13, 0.9);
   border: 1px solid #592034;
-  padding: 3px 6px;
+  padding: 8px;
 }
 
-.element-badge-label {
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  font-weight: 700;
-}
-
-.element-diagram {
-  width: 140px;
-  height: 84px;
+.showcase-diagram {
+  width: 210px;
+  height: 126px;
   display: block;
-  border: 1px solid #592034;
+  border: 2px solid #592034;
   background: #1b0c13;
 }
 
-.element-body-col {
+.showcase-copy {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 }
 
-.element-body-col h4 {
-  font-size: 11px;
+.showcase-copy h4 {
+  font-family: var(--pixel-font);
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
-.element-body-col p {
-  font-size: 11px;
-  line-height: 1.4;
+.showcase-copy p {
+  font-family: var(--read-font);
+  font-size: 14.5px;
+  line-height: 1.55;
   color: var(--text-main);
 }
 
-.element-game-note {
+.showcase-game-line {
   color: var(--text-muted) !important;
+  font-size: 13.5px !important;
 }
 
-.info-card {
-  background: rgba(38, 14, 24, 0.9);
-  border: 1px solid #6b2940;
-  padding: 8px 10px;
+.element-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.info-card.refs {
-  border-color: var(--accent-green);
-  background: rgba(18, 42, 35, 0.9);
-}
-
-.info-card h3 {
-  font-size: 11px;
+.element-counter {
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
   color: var(--accent-gold);
-  margin-bottom: 4px;
-}
-
-.info-card.refs h3 {
-  color: var(--accent-green);
-}
-
-.info-card p {
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--text-main);
-}
-
-.info-card code {
-  color: var(--accent-sky);
-  font-weight: 700;
 }
 
 /* Official IJC & CIFOG Logos Corner Badge (light pill for dark-text logos) */
@@ -967,7 +1102,9 @@ body {
 
   .field-guide,
   .intro-duo-grid,
-  .intro-enemies-grid {
+  .intro-enemies-grid,
+  .level-cards-grid,
+  .element-showcase-card {
     grid-template-columns: 1fr;
   }
 

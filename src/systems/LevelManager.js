@@ -3,7 +3,10 @@ import { DIRECTION, DIR_VECTOR, TILE_TYPE } from '../core/GameState.js';
 export class MazeGrid {
   constructor(levelData, tileLegend, tileSize) {
     this.id = levelData.id;
+    this.stageLabel = levelData.stageLabel || `SECTOR ${levelData.id}`;
     this.name = levelData.name;
+    this.shortDesc = levelData.shortDesc || '';
+    this.isTutorial = Boolean(levelData.isTutorial);
     this.scienceTitle = levelData.scienceTitle || '';
     this.scienceFact = levelData.scienceFact || '';
     this.theme = levelData.theme;
@@ -163,6 +166,20 @@ export class LevelManager {
 
   get totalLevels() {
     return this.levels.length;
+  }
+
+  getAllLevelSummaries() {
+    return this.levels.map((lvl, index) => ({
+      index,
+      id: lvl.id,
+      stageLabel: lvl.stageLabel || `SECTOR ${lvl.id}`,
+      name: lvl.name,
+      shortDesc: lvl.shortDesc || '',
+      isTutorial: Boolean(lvl.isTutorial),
+      cols: lvl.layout[0].length,
+      rows: lvl.layout.length,
+      theme: lvl.theme
+    }));
   }
 
   loadLevel(levelIndex) {

@@ -32,7 +32,7 @@ export class Renderer {
     const ctx = this.ctx;
     ctx.imageSmoothingEnabled = false;
 
-    ctx.fillStyle = this.config.display.backgroundColor || '#180910';
+    ctx.fillStyle = world.maze?.theme?.floorFill || this.config.display.backgroundColor || '#341420';
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     if (world.state === GAME_STATE.INTRO) {
@@ -128,10 +128,11 @@ export class Renderer {
   _renderMaze(ctx, maze, time) {
     const ts = maze.tileSize;
     const theme = maze.theme || {};
-    const wallFill = theme.wallFill || '#4A1828';
-    const wallBorder = theme.wallBorder || '#B84A62';
-    const wallHighlight = theme.wallHighlight || '#F0A1B0';
+    const wallFill = theme.wallFill || '#76243D';
+    const wallBorder = theme.wallBorder || '#E06B84';
+    const wallHighlight = theme.wallHighlight || '#FFC2CF';
     const tileSheet = this.images.tiles;
+    const tissueSheet = this.images.tissue;
 
     for (let r = 0; r < maze.rows; r++) {
       for (let c = 0; c < maze.cols; c++) {
@@ -142,6 +143,11 @@ export class Renderer {
         if (tile === TILE_TYPE.WALL) {
           ctx.fillStyle = wallFill;
           ctx.fillRect(x, y, ts, ts);
+
+          if (tissueSheet) {
+            const pat = (c * 3 + r * 5) % 2;
+            ctx.drawImage(tissueSheet, pat * 24, 0, 24, 24, x, y, ts, ts);
+          }
 
           ctx.fillStyle = wallBorder;
           if (!maze.isWall(c, r - 1)) ctx.fillRect(x, y, ts, 2);
@@ -154,25 +160,31 @@ export class Renderer {
           if (!maze.isWall(c, r - 1) && !maze.isWall(c + 1, r)) ctx.fillRect(x + ts - 2, y, 2, 2);
           if (!maze.isWall(c, r + 1) && !maze.isWall(c - 1, r)) ctx.fillRect(x, y + ts - 2, 2, 2);
           if (!maze.isWall(c, r + 1) && !maze.isWall(c + 1, r)) ctx.fillRect(x + ts - 2, y + ts - 2, 2, 2);
-        } else if (tileSheet) {
-          ctx.drawImage(tileSheet, 0, 0, 24, 24, x, y, ts, ts);
-          if (tile === TILE_TYPE.PLAYER_SPAWN) {
-            ctx.drawImage(tileSheet, 24, 0, 24, 24, x, y, ts, ts);
-          } else if (tile === TILE_TYPE.ENEMY_SPAWN) {
-            ctx.drawImage(tileSheet, 48, 0, 24, 24, x, y, ts, ts);
-          } else if (tile === TILE_TYPE.ENEMY_GATE) {
-            ctx.fillStyle = 'rgba(225, 29, 72, 0.25)';
-            ctx.fillRect(x, y + Math.floor(ts / 2) - 3, ts, 6);
-            ctx.fillStyle = '#FDA4AF';
-            ctx.fillRect(x, y + Math.floor(ts / 2) - 1, ts, 2);
-          } else if (tile === TILE_TYPE.HYPOXIA) {
-            ctx.fillStyle = Math.floor(time * 3 + c + r) % 2 === 0
-              ? 'rgba(107, 33, 168, 0.36)'
-              : 'rgba(147, 51, 234, 0.22)';
-            ctx.fillRect(x, y, ts, ts);
-            ctx.drawImage(tileSheet, 96, 0, 24, 24, x, y, ts, ts);
-          } else if (maze.isTunnelTile(c, r) && Math.floor(time * 2) % 2 === 0) {
-            ctx.drawImage(tileSheet, 72, 0, 24, 24, x, y, ts, ts);
+        } else {
+          if (tissueSheet) {
+            const fPat = 2 + ((c + r) % 2);
+            ctx.drawImage(tissueSheet, fPat * 24, 0, 24, 24, x, y, ts, ts);
+          }
+          if (tileSheet) {
+            ctx.drawImage(tileSheet, 0, 0, 24, 24, x, y, ts, ts);
+            if (tile === TILE_TYPE.PLAYER_SPAWN) {
+              ctx.drawImage(tileSheet, 24, 0, 24, 24, x, y, ts, ts);
+            } else if (tile === TILE_TYPE.ENEMY_SPAWN) {
+              ctx.drawImage(tileSheet, 48, 0, 24, 24, x, y, ts, ts);
+            } else if (tile === TILE_TYPE.ENEMY_GATE) {
+              ctx.fillStyle = 'rgba(225, 29, 72, 0.25)';
+              ctx.fillRect(x, y + Math.floor(ts / 2) - 3, ts, 6);
+              ctx.fillStyle = '#FDA4AF';
+              ctx.fillRect(x, y + Math.floor(ts / 2) - 1, ts, 2);
+            } else if (tile === TILE_TYPE.HYPOXIA) {
+              ctx.fillStyle = Math.floor(time * 3 + c + r) % 2 === 0
+                ? 'rgba(107, 33, 168, 0.42)'
+                : 'rgba(147, 51, 234, 0.26)';
+              ctx.fillRect(x, y, ts, ts);
+              ctx.drawImage(tileSheet, 96, 0, 24, 24, x, y, ts, ts);
+            } else if (maze.isTunnelTile(c, r) && Math.floor(time * 2) % 2 === 0) {
+              ctx.drawImage(tileSheet, 72, 0, 24, 24, x, y, ts, ts);
+            }
           }
         }
       }
@@ -200,6 +212,7 @@ export class Renderer {
     if (!enemies) return;
     const ts = maze.tileSize;
     for (const enemy of enemies) {
+      if (!enemy.activeInLevel) continue;
       const { spriteKey, animator } = enemy.getActiveVisual();
       const img = this.images[spriteKey];
       this._drawWithHorizontalWrap(ctx, maze, enemy.x, enemy.y, ts, (drawX, drawY) => {

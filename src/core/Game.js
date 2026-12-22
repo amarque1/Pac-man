@@ -18,6 +18,8 @@ import { PauseMenu } from '../ui/PauseMenu.js';
 import { LevelCompleteScreen } from '../ui/LevelCompleteScreen.js';
 import { GameOverScreen } from '../ui/GameOverScreen.js';
 import { InfoScreen } from '../ui/InfoScreen.js';
+import { LevelSelectScreen } from '../ui/LevelSelectScreen.js';
+import { TutorialPopup } from '../ui/TutorialPopup.js';
 
 export class Game {
   constructor({ canvas, hudRoot, overlayRoot, assets }) {
@@ -26,7 +28,8 @@ export class Game {
     this.enemiesConfig = assets.enemies;
 
     this.state = GAME_STATE.INTRO;
-    this.levelNumber = 1;
+    this.levelIndex = 0;
+    this.levelNumber = 0;
     this.maze = null;
     this.time = 0;
     this.introTime = 0;
@@ -35,6 +38,9 @@ export class Game {
     this.waitingForMove = false;
     this.respawnGraceTimer = 0;
     this.showingInfo = false;
+    this.showingLevelSelect = false;
+    this.tutorialBeat = 0;
+    this.tutorialPaused = false;
     this.highScoreAtRunStart = 0;
 
     // Core systems
@@ -62,18 +68,27 @@ export class Game {
       title: this.config.gameTitle,
       subtitle: this.config.subtitle,
       enemies: this.enemiesConfig.enemies,
-      onStart: () => this.startNewGame(),
-      onOpenInfo: () => this.openInfo(),
-      onStepChange: () => this.audio.play('menu_nav')
+      onStartTutorial: () => this.startAtLevel(0),
+      onOpenLevelSelect: () => this.openLevelSelect(),
+      onOpenInfo: () => this.openInfo()
+    });
+    this.levelSelectScreen = new LevelSelectScreen(overlayRoot, {
+      levels: this.levelManager.getAllLevelSummaries(),
+      onSelectLevel: (idx) => this.startAtLevel(idx),
+      onBack: () => this.closeLevelSelect()
     });
     this.pauseMenu = new PauseMenu(overlayRoot, {
       onResume: () => this.resumeGame(),
-      onRestart: () => this.startNewGame(),
+      onRestart: () => this.startAtLevel(this.levelIndex),
+      onOpenLevelSelect: () => this.openLevelSelect(),
       onOpenInfo: () => this.openInfo(),
       onMainMenu: () => this.returnToMainMenu()
     });
     this.infoScreen = new InfoScreen(overlayRoot, {
       onClose: () => this.closeInfo()
+    });
+    this.tutorialPopup = new TutorialPopup(overlayRoot, {
+      onDismiss: () => this.dismissTutorialPopup()
     });
     this.levelCompleteScreen = new LevelCompleteScreen(overlayRoot, {
       onNextLevel: () => this.advanceToNextLevel()
@@ -126,14 +141,21 @@ export class Game {
         this.closeInfo();
         return;
       }
+      if (this.showingLevelSelect) {
+        return;
+      }
+      if (this.tutorialPaused) {
+        this.dismissTutorialPopup();
+        return;
+      }
       if (this.state === GAME_STATE.INTRO) {
-        this.mainMenu.advanceOrStart();
+        this.startAtLevel(0);
       } else if (this.state === GAME_STATE.PAUSED) {
         this.resumeGame();
       } else if (this.state === GAME_STATE.LEVEL_COMPLETE) {
         this.advanceToNextLevel();
       } else if (this.state === GAME_STATE.GAME_OVER) {
-        this.startNewGame();
+        this.startAtLevel(this.levelIndex);
       }
     });
 
@@ -143,8 +165,12 @@ export class Game {
         this.closeInfo();
         return;
       }
-      if (this.state === GAME_STATE.INTRO && this.mainMenu.view === 'tutorial') {
-        this.mainMenu.showCover(true);
+      if (this.showingLevelSelect) {
+        this.closeLevelSelect();
+        return;
+      }
+      if (this.tutorialPaused) {
+        this.dismissTutorialPopup();
         return;
       }
       this.togglePause();
@@ -163,20 +189,36 @@ export class Game {
   }
 
   startNewGame() {
+    this.startAtLevel(0);
+  }
+
+  startAtLevel(levelIndex = 0) {
     this.audio.play('menu_nav');
+    this.showingInfo = false;
+    this.showingLevelSelect = false;
     this.highScoreAtRunStart = this.scoreSystem.highScore;
     this.scoreSystem.reset();
     this.player.resetStats();
-    this.levelNumber = 1;
-    this._loadSector(this.levelNumber - 1);
+    this.levelIndex = levelIndex;
+    this.levelNumber = levelIndex;
+    this._loadSector(this.levelIndex);
     this.state = GAME_STATE.PLAYING;
     this._syncUI();
   }
 
   advanceToNextLevel() {
     this.audio.play('menu_nav');
-    this.levelNumber += 1;
-    this._loadSector(this.levelNumber - 1);
+    const wasTutorial = Boolean(this.maze?.isTutorial);
+    this.levelIndex += 1;
+    // After completing Stage III, loop back to Stage I (index 1) rather than replaying Tutorial
+    if (this.levelIndex >= this.levelManager.totalLevels) {
+      this.levelIndex = 1;
+    }
+    this.levelNumber = wasTutorial ? 1 : this.levelNumber + 1;
+    if (wasTutorial) {
+      this.player.resetStats();
+    }
+    this._loadSector(this.levelIndex);
     this.state = GAME_STATE.PLAYING;
     this._syncUI();
   }
@@ -188,18 +230,74 @@ export class Game {
     this._resetEntitiesToSpawns();
     this.powerTimer = 0;
     this.readyTimer = 0;
-    this.waitingForMove = true;
-    this.respawnGraceTimer = this.config.player.respawnGraceSec ?? 0.45;
+    this.tutorialBeat = 0;
+    this.tutorialPaused = false;
+    this.tutorialPopup.hide();
     this.input.clearBuffer();
+
+    if (this.maze.isTutorial) {
+      this.waitingForMove = false;
+      this.respawnGraceTimer = 0;
+      this.enemies.forEach((enemy, idx) => {
+        enemy.activeInLevel = idx === 0;
+        enemy.tutorialLocked = idx === 0;
+      });
+      this._triggerTutorialBeat(1);
+    } else {
+      this.waitingForMove = true;
+      this.respawnGraceTimer = this.config.player.respawnGraceSec ?? 0.45;
+    }
+  }
+
+  _triggerTutorialBeat(beat) {
+    this.tutorialBeat = beat;
+    this.tutorialPaused = true;
+    this.audio.play('menu_nav');
+
+    const messages = {
+      1: {
+        badge: '1/4 · ELS SENYALS IMMUNITARIS',
+        text: "Ets un Macròfag vigilant. Recull les boletes daurades (citocines) per activar els limfòcits T i protegir el teixit."
+      },
+      2: {
+        badge: '2/4 · ENEMIC I FÀRMAC EPIGENÈTIC',
+        text: "Alerta! El tumor envia un Immuno-Supressor per frenar-te. Agafa la càpsula verda (Fàrmac Epigenètic) dalt a l'esquerra!"
+      },
+      3: {
+        badge: '3/4 · EPIGENÈTICA REVERSIBLE',
+        text: "El fàrmac reverteix les marques del tumor: l'enemic ara és vulnerable! Toca'l per retornar-lo al bàndol aliat."
+      },
+      4: {
+        badge: "4/4 · ZONA D'HIPÒXIA (O2 BAIX)",
+        text: "La zona lila té manca d'oxigen i alenteix el Macròfag. Evita-la o compensa-la amb el fàrmac i recull els últims senyals!"
+      }
+    };
+    const msg = messages[beat];
+    if (msg) {
+      this.tutorialPopup.show(msg);
+    }
+  }
+
+  dismissTutorialPopup() {
+    if (!this.tutorialPaused) return;
+    this.tutorialPaused = false;
+    this.tutorialPopup.hide();
+    this.audio.play('menu_nav');
   }
 
   _resetEntitiesToSpawns() {
-    const loopTier = Math.floor((this.levelNumber - 1) / this.levelManager.totalLevels);
+    const stagesPlayed = Math.max(0, this.levelNumber - 1);
+    const loopTier = Math.floor(stagesPlayed / Math.max(1, this.levelManager.totalLevels - 1));
     const tierBoost = 1 + loopTier * 0.08;
 
     this.player.resetToSpawn(this.maze, this.maze.playerSpeedMultiplier * tierBoost);
-    for (const enemy of this.enemies) {
+    for (let i = 0; i < this.enemies.length; i++) {
+      const enemy = this.enemies[i];
       enemy.resetToSpawn(this.maze, this.maze.enemySpeedMultiplier * tierBoost);
+      if (this.maze.isTutorial) {
+        enemy.activeInLevel = i === 0;
+        enemy.tutorialLocked = i === 0 && this.tutorialBeat < 2;
+      }
     }
   }
 
@@ -222,6 +320,7 @@ export class Game {
 
   openInfo() {
     this.audio.play('menu_nav');
+    this.showingLevelSelect = false;
     this.showingInfo = true;
     this._syncUI();
   }
@@ -232,10 +331,25 @@ export class Game {
     this._syncUI();
   }
 
+  openLevelSelect() {
+    this.audio.play('menu_nav');
+    this.showingInfo = false;
+    this.showingLevelSelect = true;
+    this._syncUI();
+  }
+
+  closeLevelSelect() {
+    this.audio.play('menu_nav');
+    this.showingLevelSelect = false;
+    this._syncUI();
+  }
+
   returnToMainMenu() {
     this.audio.play('menu_nav');
     this.showingInfo = false;
-    this.mainMenu.resetStep();
+    this.showingLevelSelect = false;
+    this.tutorialPaused = false;
+    this.tutorialPopup.hide();
     this.renderer.resizeLogical(
       this.config.display.logicalWidth,
       this.config.display.logicalHeight
@@ -255,13 +369,17 @@ export class Game {
       return;
     }
 
-    if (this.state !== GAME_STATE.PLAYING) {
+    if (this.state !== GAME_STATE.PLAYING || this.showingInfo || this.showingLevelSelect) {
       return;
     }
 
     this.time += dt;
     this.collectibles.update(dt);
     this.scoreSystem.updatePopups(dt);
+
+    if (this.tutorialPaused) {
+      return;
+    }
 
     // Handle player death sequence
     if (this.player.dying) {
@@ -301,6 +419,11 @@ export class Game {
     this.player.inHypoxia = this.maze.isHypoxia(playerTile.col, playerTile.row);
     this.player.powerActive = this.powerTimer > 0;
 
+    if (this.maze.isTutorial && this.player.inHypoxia && this.tutorialBeat < 4) {
+      this._triggerTutorialBeat(4);
+      return;
+    }
+
     // 1. Move player with buffered directional input (blocked from enemy spawn bay)
     this.movementSystem.moveEntity(this.player, dt, this.maze, {
       allowReverse: true,
@@ -325,12 +448,13 @@ export class Game {
 
     // 3. Update and move enemies
     for (const enemy of this.enemies) {
+      if (!enemy.activeInLevel) continue;
       const enemyTile = this.maze.worldToTile(enemy.x, enemy.y);
       enemy.inHypoxia = this.maze.isHypoxia(enemyTile.col, enemyTile.row);
       enemy.update(dt);
       this.enemyAI.updateTimers(enemy, dt);
 
-      if (enemy.releaseTimer > 0 || enemy.state === ENEMY_STATE.RESPAWNING) {
+      if (enemy.tutorialLocked || enemy.releaseTimer > 0 || enemy.state === ENEMY_STATE.RESPAWNING) {
         continue;
       }
 
@@ -401,8 +525,24 @@ export class Game {
     }
 
     if (this.collectibles.isLevelCleared()) {
+      this.tutorialPaused = false;
+      this.tutorialPopup.hide();
       this.state = GAME_STATE.LEVEL_COMPLETE;
       this.audio.play('level_complete');
+    } else if (this.maze.isTutorial) {
+      const collectedCount = this.collectibles.totalStandard - this.collectibles.remainingStandard;
+      if (collected.triggersPowerMode && this.tutorialBeat < 3) {
+        this._triggerTutorialBeat(3);
+      } else if (this.tutorialBeat === 1 && collectedCount >= 5) {
+        const hunter = this.enemies[0];
+        if (hunter) {
+          hunter.tutorialLocked = false;
+          hunter.releaseTimer = 0.5;
+        }
+        this._triggerTutorialBeat(2);
+      } else if (this.tutorialBeat >= 2 && this.tutorialBeat < 4 && this.collectibles.remainingStandard <= 4) {
+        this._triggerTutorialBeat(4);
+      }
     }
 
     this._syncUI();
@@ -430,6 +570,7 @@ export class Game {
       score: this.scoreSystem.score,
       highScore: this.scoreSystem.highScore,
       levelNumber: this.levelNumber,
+      isTutorial: Boolean(this.maze?.isTutorial),
       remainingCollectibles: this.collectibles.remainingStandard,
       lives: this.player.lives,
       maxLives: this.player.maxLives,
@@ -439,6 +580,7 @@ export class Game {
     });
 
     this.mainMenu.hide();
+    this.levelSelectScreen.hide();
     this.pauseMenu.hide();
     this.levelCompleteScreen.hide();
     this.gameOverScreen.hide();
@@ -449,17 +591,23 @@ export class Game {
       return;
     }
 
+    if (this.showingLevelSelect) {
+      this.levelSelectScreen.show();
+      return;
+    }
+
     if (this.state === GAME_STATE.INTRO) {
       this.mainMenu.show();
     } else if (this.state === GAME_STATE.PAUSED) {
       this.pauseMenu.show();
     } else if (this.state === GAME_STATE.LEVEL_COMPLETE) {
+      const nextNum = this.maze?.isTutorial ? 1 : this.levelNumber + 1;
       this.levelCompleteScreen.show({
         levelName: this.maze?.name || `SECTOR ${this.levelNumber}`,
         scienceTitle: this.maze?.scienceTitle || '',
         scienceFact: this.maze?.scienceFact || '',
         score: this.scoreSystem.score,
-        nextLevelNumber: this.levelNumber + 1
+        nextLevelNumber: nextNum
       });
     } else if (this.state === GAME_STATE.GAME_OVER) {
       this.gameOverScreen.show({
