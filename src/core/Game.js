@@ -261,11 +261,11 @@ export class Game {
       },
       2: {
         badge: '2/4 · ENEMIC I FÀRMAC EPIGENÈTIC',
-        text: "Alerta! El tumor envia un Immuno-Supressor per frenar-te. Agafa la càpsula verda (Fàrmac Epigenètic) dalt a l'esquerra!"
+        text: "Alerta! El tumor envia un Immuno-Supressor per frenar-te. Agafa el Fàrmac Epigenètic (càpsula verda) dalt a l'esquerra!"
       },
       3: {
         badge: '3/4 · EPIGENÈTICA REVERSIBLE',
-        text: "El fàrmac reverteix les marques del tumor: l'enemic ara és vulnerable! Toca'l per retornar-lo al bàndol aliat."
+        text: "El fàrmac esborra les marques del tumor: l'enemic és vulnerable! Toca'l per revertir-lo (cada un dels 4 enemics actua segons el seu rol real)."
       },
       4: {
         badge: "4/4 · ZONA D'HIPÒXIA (O2 BAIX)",

@@ -158,10 +158,10 @@ export class InfoScreen {
         </article>
 
         <article class="info-card-lg accent-green-card">
-          <h3>3. LA REVERSIBILITAT EPIGENÈTICA</h3>
+          <h3>3. LA REVERSIBILITAT EPIGENÈTICA I ELS 4 AGENTS</h3>
           <p>
-            A diferència d’una mutació a l’ADN, els interruptors epigenètics es poden revertir.
-            Combinant <strong>fàrmacs epigenètics</strong> i <strong>immunoteràpia</strong> s’investiga com retornar els macròfags protumorals al nostre bàndol perquè tornin a combatre el càncer.
+            A diferència d’una mutació a l’ADN, els interruptors epigenètics es poden revertir amb <strong>fàrmacs epigenètics</strong> i <strong>immunoteràpia</strong>.
+            Al joc veuràs cada efecte real reflectit al moviment: <strong>Immuno-Supressor</strong> (persegueix), <strong>Angiogènesi</strong> (embosca), <strong>Cèl·lula Metastàtica</strong> (ràpida i disseminadora) i <strong>Macròfag Protumoral</strong> (patrulla el teixit).
           </p>
         </article>
       </div>
